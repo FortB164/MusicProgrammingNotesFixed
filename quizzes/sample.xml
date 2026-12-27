@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  FORMAT GUIDE
+  - <quiz title="..."> is the root.
+  - <topic name="..."> groups questions. Pick topics in the app before starting.
+  - <question> needs one <text> and 2-4 answers.
+  - Mark right answers with correct="true". One correct = single choice,
+    more than one = "select all that apply" (must pick exactly the right set).
+  - Special characters must be escaped: & = &amp;  < = &lt;  > = &gt;
+-->
+<quiz title="General Knowledge Mega Quiz">
+
+  <!-- ============ TOPIC 1: single-correct, 4 answers ============ -->
+  <topic name="Geography">
+    <question>
+      <text>What is the capital of Australia?</text>
+      <answer>Sydney</answer>
+      <answer correct="true">Canberra</answer>
+      <answer>Melbourne</answer>
+      <answer>Perth</answer>
+    </question>
+    <question>
+      <text>Which is the longest river in Africa?</text>
+      <answer correct="true">Nile</answer>
+      <answer>Congo</answer>
+      <answer>Niger</answer>
+      <answer>Zambezi</answer>
+    </question>
+    <question>
+      <text>Which country has the most time zones (including territories)?</text>
+      <answer>Russia</answer>
+      <answer correct="true">France</answer>
+      <answer>United States</answer>
+      <answer>China</answer>
+    </question>
+    <question>
+      <text>Mount Kilimanjaro is located in which country?</text>
+      <answer>Kenya</answer>
+      <answer correct="true">Tanzania</answer>
+      <answer>Uganda</answer>
+    </question>
+    <!-- Multiple correct answers -->
+    <question>
+      <text>Which of these countries are landlocked?</text>
+      <answer correct="true">Bolivia</answer>
+      <answer>Portugal</answer>
+      <answer correct="true">Switzerland</answer>
+      <answer correct="true">Mongolia</answer>
+    </question>
+    <question>
+      <text>Which of these cities are national capitals?</text>
+      <answer correct="true">Ottawa</answer>
+      <answer>Toronto</answer>
+      <answer correct="true">Wellington</answer>
+      <answer>Auckland</answer>
+    </question>
+  </topic>
+
+  <!-- ============ TOPIC 2: science ============ -->
+  <topic name="Science">
+    <!-- 2 answers: true/false style -->
+    <question>
+      <text>Water boils at 100°C at sea level.</text>
+      <answer correct="true">True</answer>
+      <answer>False</answer>
+    </question>
+    <question>
+      <text>Sound travels faster in space than in air.</text>
+      <answer>True</answer>
+      <answer correct="true">False</answer>
+    </question>
+    <question>
+      <text>What is the chemical symbol for gold?</text>
+      <answer>Go</answer>
+      <answer>Gd</answer>
+      <answer correct="true">Au</answer>
+      <answer>Ag</answer>
+    </question>
+    <question>
+      <text>Which of these are noble gases?</text>
+      <answer correct="true">Neon</answer>
+      <answer>Nitrogen</answer>
+      <answer correct="true">Argon</answer>
+      <answer correct="true">Xenon</answer>
+    </question>
+    <question>
+      <text>Which planets have rings?</text>
+      <answer correct="true">Saturn</answer>
+      <answer>Mars</answer>
+      <answer correct="true">Neptune</answer>
+      <answer>Mercury</answer>
+    </question>
+    <question>
+      <text>What is the powerhouse of the cell?</text>
+      <answer>Nucleus</answer>
+      <answer correct="true">Mitochondria</answer>
+      <answer>Ribosome</answer>
+    </question>
+    <!-- Escaped characters example -->
+    <question>
+      <text>Which inequality is true? (5 &gt; 3 &amp;&amp; 2 &lt; 4)</text>
+      <answer correct="true">Both parts are true</answer>
+      <answer>Only the first part</answer>
+      <answer>Neither part</answer>
+    </question>
+  </topic>
+
+  <!-- ============ TOPIC 3: history ============ -->
+  <topic name="History">
+    <question>
+      <text>In which year did World War II end?</text>
+      <answer>1943</answer>
+      <answer correct="true">1945</answer>
+      <answer>1947</answer>
+      <answer>1950</answer>
+    </question>
+    <question>
+      <text>Who was the first President of the United States?</text>
+      <answer>Thomas Jefferson</answer>
+      <answer>John Adams</answer>
+      <answer correct="true">George Washington</answer>
+      <answer>Benjamin Franklin</answer>
+    </question>
+    <question>
+      <text>The Berlin Wall fell in which year?</text>
+      <answer correct="true">1989</answer>
+      <answer>1991</answer>
+      <answer>1985</answer>
+    </question>
+    <question>
+      <text>Which of these were ancient wonders of the world?</text>
+      <answer correct="true">Hanging Gardens of Babylon</answer>
+      <answer>Great Wall of China</answer>
+      <answer correct="true">Colossus of Rhodes</answer>
+      <answer correct="true">Lighthouse of Alexandria</answer>
+    </question>
+    <question>
+      <text>The Magna Carta was signed in 1215.</text>
+      <answer correct="true">True</answer>
+      <answer>False</answer>
+    </question>
+    <question>
+      <text>Which empire was ruled by Julius Caesar?</text>
+      <answer>Greek</answer>
+      <answer correct="true">Roman</answer>
+      <answer>Ottoman</answer>
+      <answer>Persian</answer>
+    </question>
+  </topic>
+
+  <!-- ============ TOPIC 4: tech ============ -->
+  <topic name="Technology">
+    <question>
+      <text>What does HTML stand for?</text>
+      <answer correct="true">HyperText Markup Language</answer>
+      <answer>High Transfer Markup Language</answer>
+      <answer>HyperText Machine Language</answer>
+      <answer>Home Tool Markup Language</answer>
+    </question>
+    <question>
+      <text>Which of these are programming languages?</text>
+      <answer correct="true">Python</answer>
+      <answer>HTML</answer>
+      <answer correct="true">Rust</answer>
+      <answer correct="true">Go</answer>
+    </question>
+    <question>
+      <text>Which of these are relational databases?</text>
+      <answer correct="true">PostgreSQL</answer>
+      <answer>Redis</answer>
+      <answer correct="true">MySQL</answer>
+      <answer>MongoDB</answer>
+    </question>
+    <question>
+      <text>1 byte equals how many bits?</text>
+      <answer>4</answer>
+      <answer correct="true">8</answer>
+      <answer>16</answer>
+    </question>
+    <question>
+      <text>Git is a distributed version control system.</text>
+      <answer correct="true">True</answer>
+      <answer>False</answer>
+    </question>
+    <question>
+      <text>Which HTTP status code means "Not Found"?</text>
+      <answer>200</answer>
+      <answer>301</answer>
+      <answer correct="true">404</answer>
+      <answer>500</answer>
+    </question>
+  </topic>
+
+  <!-- ============ TOPIC 5: alternative tag style ============ -->
+  <!-- <correct> and <incorrect> tags work instead of the attribute -->
+  <topic name="Alt Tag Style Demo">
+    <question>
+      <text>Which of these is a primary colour (light)?</text>
+      <correct>Red</correct>
+      <incorrect>Orange</incorrect>
+      <incorrect>Pink</incorrect>
+    </question>
+    <question>
+      <text>Which are mammals?</text>
+      <correct>Dolphin</correct>
+      <correct>Bat</correct>
+      <incorrect>Shark</incorrect>
+      <incorrect>Eagle</incorrect>
+    </question>
+  </topic>
+
+  <!-- ============ Questions outside any topic go to "General" ============ -->
+  <question>
+    <text>How many days are in a leap year?</text>
+    <answer>365</answer>
+    <answer correct="true">366</answer>
+    <answer>364</answer>
+  </question>
+  <question>
+    <text>Which of these are even numbers?</text>
+    <answer correct="true">2</answer>
+    <answer>7</answer>
+    <answer correct="true">10</answer>
+    <answer correct="true">24</answer>
+  </question>
+
+</quiz>
