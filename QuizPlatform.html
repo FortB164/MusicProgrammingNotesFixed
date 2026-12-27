@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz Platform</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#262b36;--text:#e6e8ee;--mute:#8b93a7;--acc:#6c8cff;--ok:#3ecf8e;--bad:#ef5b5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:18px;margin:0 0 12px}
+.mute{color:var(--mute)}.small{font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:16px}
+button{font:inherit;color:var(--text);background:#222733;border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--acc)}
+button.primary{background:var(--acc);border-color:var(--acc);color:#0b1020;font-weight:600}
+button:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+.drop{border:1.5px dashed var(--line);border-radius:12px;padding:28px;text-align:center}
+.drop.over{border-color:var(--acc)}
+pre{background:#0c0e12;border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font-size:12.5px;margin:12px 0 0}
+.topic,.opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;cursor:pointer;background:#13161c}
+.topic:hover,.opt:hover{border-color:#3a4254}
+.opt.sel{border-color:var(--acc)}
+.opt.ok{border-color:var(--ok);background:rgba(62,207,142,.1)}
+.opt.bad{border-color:var(--bad);background:rgba(239,91,91,.1)}
+.opt.locked{cursor:default}
+input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin:12px 0}
+.bar>div{height:100%;background:var(--acc);transition:width .2s}
+.hidden{display:none!important}
+.fb{margin-top:12px;font-size:14px}
+.big{font-size:42px;font-weight:700}
+.pause{text-align:center;padding:48px 0}
+.tag{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:2px 8px}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Quiz Platform</h1>
+  <div class="mute small" id="sub">Load an XML file to begin.</div>
+
+  <!-- Load -->
+  <section id="s-load" class="card">
+    <div class="drop" id="drop">
+      <p style="margin-top:0">Drop an XML file here, or</p>
+      <div class="row" style="justify-content:center">
+        <label><button onclick="document.getElementById('file').click()">Choose file</button></label>
+      </div>
+      <input type="file" id="file" accept=".xml,text/xml,application/xml" class="hidden">
+      <div id="err" class="small" style="color:var(--bad);margin-top:12px"></div>
+    </div>
+    <details style="margin-top:14px"><summary class="mute small" style="cursor:pointer">XML format</summary>
+<pre>&lt;quiz title="My Quiz"&gt;
+  &lt;topic name="Geography"&gt;
+    &lt;question&gt;
+      &lt;text&gt;Capital of France?&lt;/text&gt;
+      &lt;answer correct="true"&gt;Paris&lt;/answer&gt;
+      &lt;answer&gt;Lyon&lt;/answer&gt;
+    &lt;/question&gt;
+  &lt;/topic&gt;
+&lt;/quiz&gt;</pre>
+      <div class="mute small" style="margin-top:8px">2–4 answers per question; one or more may be marked <code>correct="true"</code>. Questions outside a topic go into "General". <code>&lt;correct&gt;</code> / <code>&lt;incorrect&gt;</code> tags are also accepted instead of the attribute.</div>
+    </details>
+  </section>
+
+  <!-- Topics -->
+  <section id="s-topics" class="card hidden">
+    <h2>Choose topics</h2>
+    <div class="row" style="margin-bottom:12px">
+      <button onclick="toggleAll(true)">Select all</button>
+      <button onclick="toggleAll(false)">Clear</button>
+      <span class="sp"></span>
+      <label class="row small mute" style="cursor:pointer"><input type="checkbox" id="shuffle" checked> Shuffle questions</label>
+    </div>
+    <div id="topics"></div>
+    <div class="row" style="margin-top:12px">
+      <button onclick="resetAll()">Load different file</button>
+      <span class="sp"></span>
+      <span class="mute small" id="count"></span>
+      <button class="primary" id="startBtn" onclick="startQuiz()">Start</button>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="s-quiz" class="card hidden">
+    <div class="row">
+      <span class="tag" id="qtopic"></span>
+      <span class="mute small" id="qprog"></span>
+      <span class="sp"></span>
+      <span class="mute small" id="timer">0:00</span>
+      <button id="pauseBtn" onclick="togglePause()">Pause</button>
+      <button onclick="restart()">Restart</button>
+    </div>
+    <div class="bar"><div id="bar"></div></div>
+    <div id="paused" class="pause hidden">
+      <h2>Paused</h2>
+      <button class="primary" onclick="togglePause()">Resume</button>
+    </div>
+    <div id="qbody">
+      <h2 id="qtext"></h2>
+      <div class="mute small" id="qhint" style="margin-bottom:10px"></div>
+      <div id="opts"></div>
+      <div class="fb" id="fb"></div>
+      <div class="row" style="margin-top:14px">
+        <button onclick="toMenu()">Quit</button>
+        <span class="sp"></span>
+        <button class="primary" id="actBtn" onclick="act()">Check</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section id="s-res" class="card hidden">
+    <h2>Results</h2>
+    <div class="big" id="score"></div>
+    <div class="mute" id="resSub"></div>
+    <div id="review" style="margin-top:16px"></div>
+    <div class="row" style="margin-top:12px">
+      <button onclick="toMenu()">Change topics</button>
+      <button class="primary" onclick="restart()">Retake</button>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let data = null, list = [], idx = 0, sel = new Set(), checked = false;
+let results = [], elapsed = 0, tick = null, paused = false;
+
+const STORAGE_KEY = 'quizPlatformState';
+let saveEnabled = true;
+
+/* ---------- screen switching (RESTORED) ---------- */
+function show(id){
+  ['s-load','s-topics','s-quiz','s-res'].forEach(s => $(s).classList.toggle('hidden', s !== id));
+}
+
+/* ---------- state serialization ---------- */
+function saveState() {
+  if (!saveEnabled) return;
+  try {
+    const state = {
+      data: data ? { title: data.title, topics: data.topics } : null,
+      list: list.map(q => ({ ...q, answers: q.answers.map(a => ({ ...a })) })),
+      idx,
+      results: results.map(r => ({ q: { ...r.q, answers: r.q.answers.map(a => ({...a})) }, ok: r.ok, chosen: r.chosen.slice() })),
+      elapsed,
+      paused,
+      checked,
+      currentSel: [...sel],
+      topicsChecked: [...document.querySelectorAll('#topics input')].map(cb => cb.checked),
+      shuffleChecked: $('shuffle')?.checked ?? true,
+      screen: ['s-load','s-topics','s-quiz','s-res'].find(s => !$(s).classList.contains('hidden'))
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    console.warn('Failed to save state', e);
+  }
+}
+
+function loadStateFromStorage() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) return false;
+  try {
+    const state = JSON.parse(raw);
+    if (!state) return false;
+
+    if (state.data) {
+      data = { title: state.data.title, topics: state.data.topics };
+    } else {
+      data = null;
+    }
+
+    if (state.list && Array.isArray(state.list)) {
+      list = state.list;
+      idx = state.idx ?? 0;
+      results = state.results ? state.results.map(r => ({ q: r.q, ok: r.ok, chosen: r.chosen })) : [];
+      elapsed = state.elapsed ?? 0;
+      paused = state.paused ?? false;
+      checked = state.checked ?? false;
+      sel = new Set(state.currentSel || []);
+    } else {
+      list = [];
+      idx = 0;
+      results = [];
+      elapsed = 0;
+      paused = false;
+      checked = false;
+      sel = new Set();
+    }
+
+    const screen = state.screen || 's-load';
+
+    setTimeout(() => {
+      saveEnabled = false;
+
+      if (data) {
+        $('title').textContent = data.title;
+        const total = data.topics.reduce((n,t) => n + t.questions.length, 0);
+        $('sub').textContent = total + ' questions in ' + data.topics.length + ' topic(s)';
+      } else {
+        $('title').textContent = 'Quiz Platform';
+        $('sub').textContent = 'Load an XML file to begin.';
+      }
+
+      if (data) {
+        $('topics').innerHTML = '';
+        data.topics.forEach((t, i) => {
+          const l = document.createElement('label');
+          l.className = 'topic';
+          l.innerHTML = `<input type="checkbox" data-i="${i}" ${state.topicsChecked?.[i] !== false ? 'checked' : ''}><span>${esc(t.name)}</span><span class="sp"></span><span class="mute small">${t.questions.length}</span>`;
+          l.querySelector('input').onchange = () => { updCount(); persist(); };
+          $('topics').appendChild(l);
+        });
+        updCount();
+      }
+
+      if ($('shuffle') && state.shuffleChecked !== undefined) {
+        $('shuffle').checked = state.shuffleChecked;
+      }
+
+      if (screen === 's-quiz' && list.length && idx < list.length) {
+        show('s-quiz');
+        render(true);
+        drawTime();
+        if (paused) {
+          $('paused').classList.remove('hidden');
+          $('qbody').classList.add('hidden');
+          $('pauseBtn').textContent = 'Resume';
+        } else {
+          $('paused').classList.add('hidden');
+          $('qbody').classList.remove('hidden');
+          $('pauseBtn').textContent = 'Pause';
+        }
+        if (!tick) {
+          tick = setInterval(() => { if (!paused) { elapsed++; drawTime(); persist(); } }, 1000);
+        }
+      } else if (screen === 's-res' && results.length) {
+        show('s-res');
+        finish(true);
+      } else if (screen === 's-topics' && data) {
+        show('s-topics');
+      } else {
+        show('s-load');
+      }
+
+      saveEnabled = true;
+    }, 0);
+
+    return true;
+  } catch (e) {
+    console.warn('Failed to restore state', e);
+    return false;
+  }
+}
+
+window.addEventListener('load', () => {
+  if (!loadStateFromStorage()) {
+    show('s-load');
+  }
+});
+
+window.addEventListener('beforeunload', saveState);
+
+function persist() {
+  if (saveEnabled) saveState();
+}
+
+/* ---------- loading ---------- */
+function parseXML(text){
+  const doc = new DOMParser().parseFromString(text, 'application/xml');
+  if (doc.querySelector('parsererror')) throw new Error('Not valid XML.');
+  const root = doc.documentElement;
+  const topics = {};
+  const kids = e => [...e.children];
+  const readQ = q => {
+    const t = kids(q).find(c => c.tagName === 'text');
+    const answers = kids(q).filter(c => ['answer','option','correct','incorrect','wrong'].includes(c.tagName)).map(c => ({
+      text: c.textContent.trim(),
+      correct: c.tagName === 'correct' || /^(true|yes|1)$/i.test(c.getAttribute('correct') || '')
+    }));
+    if (!t || answers.length < 2) throw new Error('Each question needs <text> and at least 2 answers.');
+    if (!answers.some(a => a.correct)) throw new Error('No correct answer marked for: ' + t.textContent.trim());
+    return { text: t.textContent.trim(), answers: answers.slice(0, 4) };
+  };
+  const add = (name, q) => (topics[name] = topics[name] || []).push(readQ(q));
+  kids(root).forEach(c => {
+    if (c.tagName === 'topic') kids(c).filter(q => q.tagName === 'question').forEach(q => add(c.getAttribute('name') || 'General', q));
+    else if (c.tagName === 'question') add('General', c);
+  });
+  const names = Object.keys(topics);
+  if (!names.length) throw new Error('No questions found.');
+  return { title: root.getAttribute('title') || 'Quiz', topics: names.map(n => ({ name: n, questions: topics[n] })) };
+}
+function handleText(text){
+  try {
+    data = parseXML(text);
+    $('err').textContent = '';
+    list = []; idx = 0; results = []; elapsed = 0; paused = false; checked = false; sel = new Set();
+    clearInterval(tick); tick = null;
+    showTopics();
+    persist();
+  } catch(e) {
+    $('err').textContent = e.message;
+  }
+}
+function loadFile(f){ if (f) f.text().then(handleText); }
+$('file').onchange = e => loadFile(e.target.files[0]);
+const drop = $('drop');
+['dragover','dragenter'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => loadFile(e.dataTransfer.files[0]));
+
+/* ---------- topics ---------- */
+function showTopics(){
+  $('title').textContent = data.title;
+  $('sub').textContent = data.topics.reduce((n,t) => n + t.questions.length, 0) + ' questions in ' + data.topics.length + ' topic(s)';
+  $('topics').innerHTML = '';
+  data.topics.forEach((t,i) => {
+    const l = document.createElement('label'); l.className = 'topic';
+    l.innerHTML = `<input type="checkbox" data-i="${i}" checked><span>${esc(t.name)}</span><span class="sp"></span><span class="mute small">${t.questions.length}</span>`;
+    l.querySelector('input').onchange = () => { updCount(); persist(); };
+    $('topics').appendChild(l);
+  });
+  updCount(); show('s-topics');
+  persist();
+}
+const picked = () => [...document.querySelectorAll('#topics input:checked')].map(i => +i.dataset.i);
+function updCount(){
+  const n = picked().reduce((s,i) => s + data.topics[i].questions.length, 0);
+  $('count').textContent = n + ' questions';
+  $('startBtn').disabled = !n;
+  persist();
+}
+function toggleAll(v){ document.querySelectorAll('#topics input').forEach(i => i.checked = v); updCount(); persist(); }
+function resetAll(){ clearInterval(tick); tick = null; data = null; list = []; idx = 0; results = []; elapsed = 0; paused = false; checked = false; sel = new Set(); $('title').textContent = 'Quiz Platform'; $('sub').textContent = 'Load an XML file to begin.'; $('file').value = ''; show('s-load'); persist(); }
+function toMenu(){ clearInterval(tick); tick = null; showTopics(); persist(); }
+
+/* ---------- quiz ---------- */
+function startQuiz(){
+  list = [];
+  picked().forEach(i => data.topics[i].questions.forEach(q => list.push({ ...q, topic: data.topics[i].name })));
+  if ($('shuffle').checked) list.sort(() => Math.random() - .5);
+  restart();
+  persist();
+}
+function restart(){
+  idx = 0; results = []; elapsed = 0; paused = false;
+  clearInterval(tick); tick = setInterval(() => { if (!paused){ elapsed++; drawTime(); persist(); } }, 1000);
+  drawTime(); show('s-quiz'); render();
+  persist();
+}
+function drawTime(){ $('timer').textContent = Math.floor(elapsed/60) + ':' + String(elapsed%60).padStart(2,'0'); }
+
+function render(keepSelection = false){
+  const q = list[idx];
+  if (!q) return;
+  if (!keepSelection) {
+    sel = new Set();
+    checked = false;
+  }
+  $('qtopic').textContent = q.topic;
+  $('qprog').textContent = `Question ${idx+1} of ${list.length}`;
+  $('bar').style.width = (idx / list.length * 100) + '%';
+  $('qtext').textContent = q.text;
+  const multi = q.answers.filter(a => a.correct).length > 1;
+  $('qhint').textContent = multi ? 'Select all that apply' : 'Select one';
+  $('fb').textContent = '';
+  if (!keepSelection) {
+    $('actBtn').textContent = 'Check';
+    $('actBtn').disabled = true;
+  }
+  $('opts').innerHTML = '';
+  q.answers.forEach((a,i) => {
+    const l = document.createElement('label'); l.className = 'opt';
+    const isSel = keepSelection && sel.has(i);
+    l.innerHTML = `<input type="checkbox" ${isSel ? 'checked' : ''}><span>${esc(a.text)}</span>`;
+    if (isSel) l.classList.add('sel');
+    l.querySelector('input').onchange = e => {
+      if (checked) { e.target.checked = !e.target.checked; return; }
+      if (!multi) { sel.clear(); [...$('opts').children].forEach(o => { o.classList.remove('sel'); o.querySelector('input').checked = false; }); e.target.checked = true; }
+      e.target.checked ? sel.add(i) : sel.delete(i);
+      l.classList.toggle('sel', e.target.checked);
+      [...$('opts').children].forEach((o,j) => o.classList.toggle('sel', sel.has(j)));
+      $('actBtn').disabled = !sel.size;
+      persist();
+    };
+    $('opts').appendChild(l);
+  });
+  if (keepSelection && checked) {
+    [...$('opts').children].forEach((o,i) => {
+      o.classList.add('locked');
+      if (q.answers[i].correct) o.classList.add('ok');
+      else if (sel.has(i)) o.classList.add('bad');
+    });
+    const ok = q.answers.every((a,i) => a.correct === sel.has(i));
+    $('fb').innerHTML = ok ? '<span style="color:var(--ok)">Correct</span>' : '<span style="color:var(--bad)">Incorrect</span>';
+    $('actBtn').textContent = idx === list.length - 1 ? 'Finish' : 'Next';
+    $('actBtn').disabled = false;
+  } else if (keepSelection) {
+    $('actBtn').disabled = sel.size === 0;
+    $('actBtn').textContent = 'Check';
+  }
+}
+
+function act(){
+  const q = list[idx];
+  if (!checked){
+    checked = true;
+    const ok = q.answers.every((a,i) => a.correct === sel.has(i));
+    results.push({ q, ok, chosen: [...sel] });
+    [...$('opts').children].forEach((o,i) => {
+      o.classList.add('locked');
+      if (q.answers[i].correct) o.classList.add('ok');
+      else if (sel.has(i)) o.classList.add('bad');
+    });
+    $('fb').innerHTML = ok ? '<span style="color:var(--ok)">Correct</span>' : '<span style="color:var(--bad)">Incorrect</span>';
+    $('actBtn').textContent = idx === list.length - 1 ? 'Finish' : 'Next';
+    persist();
+  } else if (idx < list.length - 1){
+    idx++;
+    render();
+    persist();
+  } else {
+    finish();
+  }
+}
+function togglePause(){
+  paused = !paused;
+  $('paused').classList.toggle('hidden', !paused);
+  $('qbody').classList.toggle('hidden', paused);
+  $('pauseBtn').textContent = paused ? 'Resume' : 'Pause';
+  persist();
+}
+function finish(silent = false){
+  if (!silent) { clearInterval(tick); tick = null; }
+  const n = results.filter(r => r.ok).length;
+  const total = list.length || 1;
+  $('score').textContent = `${n} / ${total}  (${Math.round(n/total*100)}%)`;
+  $('resSub').textContent = 'Time: ' + $('timer').textContent;
+  $('review').innerHTML = results.map((r,i) => `<div class="small" style="padding:8px 0;border-top:1px solid var(--line)">
+    <span style="color:var(--${r.ok?'ok':'bad'})">${r.ok?'✓':'✗'}</span> ${i+1}. ${esc(r.q.text)}
+    ${r.ok ? '' : `<div class="mute">Correct: ${esc(r.q.answers.filter(a=>a.correct).map(a=>a.text).join(', '))}</div>`}</div>`).join('');
+  show('s-res');
+  persist();
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+document.addEventListener('change', () => persist());
+document.addEventListener('click', () => persist());
+</script>
+</body>
+</html>
