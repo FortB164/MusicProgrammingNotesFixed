@@ -1,0 +1,949 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  FORMAT GUIDE
+  - <quiz title="..."> is the root.
+  - <topic name="..."> groups questions. Pick topics in the app before starting.
+  - <question> needs one <text> and 2-4 answers.
+  - Mark right answers with correct="true". One correct = single choice,
+    more than one = "select all that apply" (must pick exactly the right set).
+  - Special characters must be escaped: & = &amp;  < = &lt;  > = &gt;
+-->
+<quiz title="CS322 Topic 2 Part 2 Quiz">
+	<topic name="ABC.Definitions">
+		<question>
+			<text>What is ABC Notation?</text>
+			<answer correct="true">A plain-text notation system for representing musical scores using letters, numbers, and symbols</answer>
+			<answer>A binary notation system for representing musical scores using bytes and control codes</answer>
+			<answer>A graphical notation system for representing musical scores using images and icons</answer>
+			<answer>A numeric notation system for representing musical scores using only digits and slashes</answer>
+		</question>
+		<question>
+			<text>Why is ABC useful in music programming?</text>
+			<answer correct="true">It is human-readable and editable without specialist software</answer>
+			<answer>It is machine-readable and editable only with specialist software</answer>
+			<answer>It is human-readable and editable only with specialist software</answer>
+			<answer>It is machine-readable and editable without any software at all</answer>
+		</question>
+		<question>
+			<text>Why is ABC useful in music programming?</text>
+			<answer correct="true">It provides a compact representation of notes, rests, and rhythm</answer>
+			<answer>It provides a verbose representation of notes, rests, and rhythm</answer>
+			<answer>It provides a compact representation of audio samples and buffers</answer>
+			<answer>It provides a verbose representation of audio samples and buffers</answer>
+		</question>
+		<question>
+			<text>Why is ABC useful in music programming?</text>
+			<answer correct="true">It is easy to store, share, search, and version-control</answer>
+			<answer>It is hard to store, share, search, and version-control</answer>
+			<answer>It is easy to encrypt, compress, hash, and obfuscate</answer>
+			<answer>It is hard to encrypt, compress, hash, and obfuscate</answer>
+		</question>
+		<question>
+			<text>Why is ABC useful in music programming?</text>
+			<answer correct="true">It is suitable for parsing and algorithmic transformation</answer>
+			<answer>It is unsuitable for parsing and algorithmic transformation</answer>
+			<answer>It is suitable for rendering and audio playback only</answer>
+			<answer>It is unsuitable for rendering and audio playback only</answer>
+		</question>
+		<question>
+			<text>Why is ABC useful in music programming?</text>
+			<answer correct="true">It can be rendered as conventional notation</answer>
+			<answer>It can be rendered as waveform samples only</answer>
+			<answer>It cannot be rendered as conventional notation</answer>
+			<answer>It can be rendered as encrypted binary only</answer>
+		</question>
+		<question>
+			<text>Why is ABC useful in music programming?</text>
+			<answer correct="true">It can be converted into performance events</answer>
+			<answer>It can be converted into image files only</answer>
+			<answer>It cannot be converted into performance events</answer>
+			<answer>It can be converted into spreadsheets only</answer>
+		</question>
+		<question>
+			<text>What is the header in ABC notation?</text>
+			<answer correct="true">It contains metadata and interpretation settings and ends at K:</answer>
+			<answer>It contains musical tokens and note data and ends at K:</answer>
+			<answer>It contains metadata and interpretation settings and ends at X:</answer>
+			<answer>It contains musical tokens and note data and ends at X:</answer>
+		</question>
+		<question>
+			<text>What is the tune body in ABC notation?</text>
+			<answer correct="true">It contains musical tokens such as pitches, note lengths, rests, accidentals, and bar lines</answer>
+			<answer>It contains metadata such as title, composer, meter, and key</answer>
+			<answer>It contains interpretation settings such as tempo and unit note length</answer>
+			<answer>It contains only comments and blank lines for readability</answer>
+		</question>
+		<question>
+			<text>What does the X: header field mean?</text>
+			<answer correct="true">Reference number, usually unique</answer>
+			<answer>Title of the tune</answer>
+			<answer>Composer or source attribution</answer>
+			<answer>Meter or time signature</answer>
+		</question>
+		<question>
+			<text>What does the T: header field mean?</text>
+			<answer correct="true">Title</answer>
+			<answer>Reference number</answer>
+			<answer>Tempo</answer>
+			<answer>Key</answer>
+		</question>
+		<question>
+			<text>What does the C: header field mean?</text>
+			<answer correct="true">Composer or source attribution</answer>
+			<answer>Reference number</answer>
+			<answer>Unit note length</answer>
+			<answer>Meter or time signature</answer>
+		</question>
+		<question>
+			<text>What does the M: header field mean?</text>
+			<answer correct="true">Meter or time signature</answer>
+			<answer>Composer or source attribution</answer>
+			<answer>Unit note length</answer>
+			<answer>Tempo</answer>
+		</question>
+		<question>
+			<text>What does the L: header field mean?</text>
+			<answer correct="true">Unit note length, the default</answer>
+			<answer>Meter or time signature</answer>
+			<answer>Tempo</answer>
+			<answer>Key</answer>
+		</question>
+		<question>
+			<text>What does the Q: header field mean?</text>
+			<answer correct="true">Tempo</answer>
+			<answer>Title</answer>
+			<answer>Reference number</answer>
+			<answer>Unit note length</answer>
+		</question>
+		<question>
+			<text>What does the K: header field mean?</text>
+			<answer correct="true">Key</answer>
+			<answer>Tempo</answer>
+			<answer>Composer or source attribution</answer>
+			<answer>Meter or time signature</answer>
+		</question>
+		<question>
+			<text>Which header fields are required for valid ABC?</text>
+			<answer correct="true">X, T, and K</answer>
+			<answer>X, T, and L</answer>
+			<answer>X, M, and K</answer>
+			<answer>T, M, and K</answer>
+		</question>
+		<question>
+			<text>Which header field is optional but prints a warning if missing?</text>
+			<answer correct="true">L</answer>
+			<answer>X</answer>
+			<answer>T</answer>
+			<answer>K</answer>
+		</question>
+		<question>
+			<text>What is the correct syntax order for an ABC note symbol?</text>
+			<answer correct="true">accidental + note letter + octave marks + length modifier</answer>
+			<answer>note letter + accidental + octave marks + length modifier</answer>
+			<answer>accidental + note letter + length modifier + octave marks</answer>
+			<answer>note letter + octave marks + accidental + length modifier</answer>
+		</question>
+		<question>
+			<text>What does the accidental symbol ^ mean in ABC?</text>
+			<answer correct="true">Sharp</answer>
+			<answer>Flat</answer>
+			<answer>Natural</answer>
+			<answer>Double sharp</answer>
+		</question>
+		<question>
+			<text>What does the accidental symbol _ mean in ABC?</text>
+			<answer correct="true">Flat</answer>
+			<answer>Sharp</answer>
+			<answer>Natural</answer>
+			<answer>Double flat</answer>
+		</question>
+		<question>
+			<text>What does the accidental symbol = mean in ABC?</text>
+			<answer correct="true">Natural</answer>
+			<answer>Sharp</answer>
+			<answer>Flat</answer>
+			<answer>Double sharp</answer>
+		</question>
+		<question>
+			<text>What does the accidental symbol ^^ mean in ABC?</text>
+			<answer correct="true">Double sharp</answer>
+			<answer>Double flat</answer>
+			<answer>Sharp then flat</answer>
+			<answer>Natural then sharp</answer>
+		</question>
+		<question>
+			<text>What does the accidental symbol __ mean in ABC?</text>
+			<answer correct="true">Double flat</answer>
+			<answer>Double sharp</answer>
+			<answer>Flat then sharp</answer>
+			<answer>Natural then flat</answer>
+		</question>
+		<question>
+			<text>What does the note letter z represent in ABC?</text>
+			<answer correct="true">A rest</answer>
+			<answer>A high note</answer>
+			<answer>A low note</answer>
+			<answer>A chord</answer>
+		</question>
+		<question>
+			<text>What do commas after a note letter do in ABC?</text>
+			<answer correct="true">Lower the note by one octave each</answer>
+			<answer>Raise the note by one octave each</answer>
+			<answer>Lower the note by one semitone each</answer>
+			<answer>Raise the note by one semitone each</answer>
+		</question>
+		<question>
+			<text>What do apostrophes after a note letter do in ABC?</text>
+			<answer correct="true">Raise the note by one octave each</answer>
+			<answer>Lower the note by one octave each</answer>
+			<answer>Raise the note by one semitone each</answer>
+			<answer>Lower the note by one semitone each</answer>
+		</question>
+		<question>
+			<text>What does c'4 mean in ABC?</text>
+			<answer correct="true">High C lasting four unit lengths</answer>
+			<answer>Low C lasting four unit lengths</answer>
+			<answer>High C lasting one quarter of a unit length</answer>
+			<answer>Low C lasting one quarter of a unit length</answer>
+		</question>
+		<question>
+			<text>What does the bar line symbol | mean in ABC?</text>
+			<answer correct="true">Bar line</answer>
+			<answer>End of piece</answer>
+			<answer>End of repeat</answer>
+			<answer>Start of repeat</answer>
+		</question>
+		<question>
+			<text>What does the bar line symbol |] mean in ABC?</text>
+			<answer correct="true">End of piece</answer>
+			<answer>Bar line</answer>
+			<answer>End of repeat</answer>
+			<answer>Start of repeat</answer>
+		</question>
+		<question>
+			<text>What does the bar line symbol :| mean in ABC?</text>
+			<answer correct="true">End of repeat</answer>
+			<answer>Start of repeat</answer>
+			<answer>Bar line</answer>
+			<answer>End of piece</answer>
+		</question>
+		<question>
+			<text>How are chords written in ABC?</text>
+			<answer correct="true">Simultaneous notes inside square brackets such as [CEG]2</answer>
+			<answer>Simultaneous notes inside round brackets such as (CEG)2</answer>
+			<answer>Sequential notes inside square brackets such as [C][E][G]2</answer>
+			<answer>Sequential notes inside round brackets such as (C)(E)(G)2</answer>
+		</question>
+		<question>
+			<text>What does [CEG]2 mean in ABC?</text>
+			<answer correct="true">A C-major chord lasting twice the unit note length</answer>
+			<answer>A C-major chord lasting half the unit note length</answer>
+			<answer>A C-major scale lasting twice the unit note length</answer>
+			<answer>A C-major scale lasting half the unit note length</answer>
+		</question>
+		<question>
+			<text>What symbol is used for comments in ABC?</text>
+			<answer correct="true">%</answer>
+			<answer>#</answer>
+			<answer>//</answer>
+			<answer>--</answer>
+		</question>
+		<question>
+			<text>How are beams written in ABC?</text>
+			<answer correct="true">By writing two or more eighth or sixteenth notes next to each other with no spaces</answer>
+			<answer>By writing two or more eighth or sixteenth notes next to each other with single spaces</answer>
+			<answer>By writing two or more quarter or half notes next to each other with no spaces</answer>
+			<answer>By writing two or more quarter or half notes next to each other with single spaces</answer>
+		</question>
+	</topic>
+	<topic name="ABC.Explanations">
+		<question>
+			<text>What does ABC sit between in the music pipeline?</text>
+			<answer correct="true">Music sheet and Python events</answer>
+			<answer>Python events and WAV output</answer>
+			<answer>WAV output and audio playback</answer>
+			<answer>Audio playback and music sheet</answer>
+		</question>
+		<question>
+			<text>What does the header tell us?</text>
+			<answer correct="true">How to interpret the music</answer>
+			<answer>Which notes and symbols to play or read</answer>
+			<answer>How to synthesize the waveform</answer>
+			<answer>Where to save the WAV file</answer>
+		</question>
+		<question>
+			<text>What does the body contain?</text>
+			<answer correct="true">The notes and symbols to play or read</answer>
+			<answer>How to interpret the music</answer>
+			<answer>How to synthesize the waveform</answer>
+			<answer>Where to save the WAV file</answer>
+		</question>
+		<question>
+			<text>When does the music body begin?</text>
+			<answer correct="true">After K:</answer>
+			<answer>After X:</answer>
+			<answer>After T:</answer>
+			<answer>After L:</answer>
+		</question>
+		<question>
+			<text>Which lines should be ignored when parsing ABC?</text>
+			<answer correct="true">Blank lines and lines starting with %</answer>
+			<answer>Blank lines and lines starting with #</answer>
+			<answer>Indented lines and lines starting with %</answer>
+			<answer>Indented lines and lines starting with #</answer>
+		</question>
+		<question>
+			<text>Which letters are higher in pitch in ABC?</text>
+			<answer correct="true">Lowercase letters a–g</answer>
+			<answer>Uppercase letters A–G</answer>
+			<answer>Accidental letters ^ and _</answer>
+			<answer>Rest letters z and Z</answer>
+		</question>
+		<question>
+			<text>What does the ABC symbol C correspond to?</text>
+			<answer correct="true">C4</answer>
+			<answer>C5</answer>
+			<answer>C3</answer>
+			<answer>C6</answer>
+		</question>
+		<question>
+			<text>What does the ABC symbol c correspond to?</text>
+			<answer correct="true">C5</answer>
+			<answer>C4</answer>
+			<answer>C6</answer>
+			<answer>C3</answer>
+		</question>
+		<question>
+			<text>What does the ABC symbol C, correspond to?</text>
+			<answer correct="true">C3</answer>
+			<answer>C4</answer>
+			<answer>C2</answer>
+			<answer>C5</answer>
+		</question>
+		<question>
+			<text>What does the ABC symbol ^F correspond to?</text>
+			<answer correct="true">F#4</answer>
+			<answer>Fb4</answer>
+			<answer>F#5</answer>
+			<answer>Fb5</answer>
+		</question>
+		<question>
+			<text>What does the ABC symbol _B correspond to?</text>
+			<answer correct="true">Bb4</answer>
+			<answer>B#4</answer>
+			<answer>Bb3</answer>
+			<answer>B#3</answer>
+		</question>
+		<question>
+			<text>What does the ABC symbol z correspond to?</text>
+			<answer correct="true">REST</answer>
+			<answer>C4</answer>
+			<answer>C5</answer>
+			<answer>F#4</answer>
+		</question>
+		<question>
+			<text>Around which octave do uppercase letters start in ABC?</text>
+			<answer correct="true">Octave 4</answer>
+			<answer>Octave 3</answer>
+			<answer>Octave 5</answer>
+			<answer>Octave 6</answer>
+		</question>
+		<question>
+			<text>Around which octave do lowercase letters start in ABC?</text>
+			<answer correct="true">Octave 5</answer>
+			<answer>Octave 4</answer>
+			<answer>Octave 6</answer>
+			<answer>Octave 3</answer>
+		</question>
+		<question>
+			<text>In ABC, note durations are calculated relative to which field?</text>
+			<answer correct="true">The L: field, the default note length</answer>
+			<answer>The M: field, the meter</answer>
+			<answer>The Q: field, the tempo</answer>
+			<answer>The K: field, the key</answer>
+		</question>
+		<question>
+			<text>With L:1/16, what does the ABC note A represent?</text>
+			<answer correct="true">Sixteenth note, duration 1/16 of a whole note</answer>
+			<answer>Eighth note, duration 1/8 of a whole note</answer>
+			<answer>Quarter note, duration 1/4 of a whole note</answer>
+			<answer>Half note, duration 1/2 of a whole note</answer>
+		</question>
+		<question>
+			<text>With L:1/16, what does the ABC note A2 represent?</text>
+			<answer correct="true">Eighth note, duration 2/16 = 1/8 of a whole note</answer>
+			<answer>Sixteenth note, duration 1/16 of a whole note</answer>
+			<answer>Quarter note, duration 4/16 = 1/4 of a whole note</answer>
+			<answer>Half note, duration 8/16 = 1/2 of a whole note</answer>
+		</question>
+		<question>
+			<text>With L:1/16, what does the ABC note A4 represent?</text>
+			<answer correct="true">Quarter note, duration 4/16 = 1/4 of a whole note</answer>
+			<answer>Eighth note, duration 2/16 = 1/8 of a whole note</answer>
+			<answer>Sixteenth note, duration 1/16 of a whole note</answer>
+			<answer>Half note, duration 8/16 = 1/2 of a whole note</answer>
+		</question>
+		<question>
+			<text>With L:1/16, what does the ABC note A8 represent?</text>
+			<answer correct="true">Half note, duration 8/16 = 1/2 of a whole note</answer>
+			<answer>Quarter note, duration 4/16 = 1/4 of a whole note</answer>
+			<answer>Eighth note, duration 2/16 = 1/8 of a whole note</answer>
+			<answer>Sixteenth note, duration 1/16 of a whole note</answer>
+		</question>
+		<question>
+			<text>What is the actual duration formula in ABC?</text>
+			<answer correct="true">actual duration = unit note length × length modifier</answer>
+			<answer>actual duration = unit note length ÷ length modifier</answer>
+			<answer>actual duration = meter × length modifier</answer>
+			<answer>actual duration = tempo ÷ length modifier</answer>
+		</question>
+		<question>
+			<text>What does the length modifier / mean?</text>
+			<answer correct="true">Half, multiplier 1/2 of L</answer>
+			<answer>Double, multiplier 2 of L</answer>
+			<answer>Quarter, multiplier 1/4 of L</answer>
+			<answer>Three times, multiplier 3 of L</answer>
+		</question>
+		<question>
+			<text>What does the length modifier 2 mean?</text>
+			<answer correct="true">Double, multiplier 2 of L</answer>
+			<answer>Half, multiplier 1/2 of L</answer>
+			<answer>Three times, multiplier 3 of L</answer>
+			<answer>One and a half, multiplier 3/2 of L</answer>
+		</question>
+		<question>
+			<text>What does the length modifier 3 mean?</text>
+			<answer correct="true">Three times, multiplier 3 of L</answer>
+			<answer>One and a half, multiplier 3/2 of L</answer>
+			<answer>Double, multiplier 2 of L</answer>
+			<answer>Half, multiplier 1/2 of L</answer>
+		</question>
+		<question>
+			<text>What does the length modifier 3/2 mean?</text>
+			<answer correct="true">One and a half, multiplier 3/2 of L</answer>
+			<answer>Three times, multiplier 3 of L</answer>
+			<answer>Two thirds, multiplier 2/3 of L</answer>
+			<answer>Double, multiplier 2 of L</answer>
+		</question>
+		<question>
+			<text>What does the length modifier /4 mean?</text>
+			<answer correct="true">One quarter, multiplier 1/4 of L</answer>
+			<answer>Four times, multiplier 4 of L</answer>
+			<answer>One half, multiplier 1/2 of L</answer>
+			<answer>Three quarters, multiplier 3/4 of L</answer>
+		</question>
+		<question>
+			<text>What does Q:1/4=100 mean?</text>
+			<answer correct="true">100 quarter-note beats per minute</answer>
+			<answer>100 eighth-note beats per minute</answer>
+			<answer>100 half-note beats per minute</answer>
+			<answer>100 whole-note beats per minute</answer>
+		</question>
+		<question>
+			<text>What is the formula for seconds per beat?</text>
+			<answer correct="true">seconds_per_beat = 60.0 / bpm</answer>
+			<answer>seconds_per_beat = bpm / 60.0</answer>
+			<answer>seconds_per_beat = 100.0 / bpm</answer>
+			<answer>seconds_per_beat = bpm / 100.0</answer>
+		</question>
+		<question>
+			<text>At 100 BPM, how long is 1 beat in seconds?</text>
+			<answer correct="true">0.6 seconds</answer>
+			<answer>0.5 seconds</answer>
+			<answer>0.7 seconds</answer>
+			<answer>0.4 seconds</answer>
+		</question>
+		<question>
+			<text>With L:1/8, how many beats is one default note?</text>
+			<answer correct="true">0.5 beats</answer>
+			<answer>1.0 beats</answer>
+			<answer>0.25 beats</answer>
+			<answer>2.0 beats</answer>
+		</question>
+		<question>
+			<text>With L:1/8, how many beats is C8?</text>
+			<answer correct="true">4 beats</answer>
+			<answer>2 beats</answer>
+			<answer>8 beats</answer>
+			<answer>1 beat</answer>
+		</question>
+		<question>
+			<text>In _resolve_pitch, what is checked first?</text>
+			<answer correct="true">Explicit accidentals such as ^F and _B</answer>
+			<answer>Measure accidentals from earlier in the measure</answer>
+			<answer>The key signature defaults</answer>
+			<answer>The tempo and unit note length</answer>
+		</question>
+		<question>
+			<text>In _resolve_pitch, what is checked second?</text>
+			<answer correct="true">Measure accidentals if present</answer>
+			<answer>Explicit accidentals such as ^F and _B</answer>
+			<answer>The key signature defaults</answer>
+			<answer>The tempo and unit note length</answer>
+		</question>
+		<question>
+			<text>In _resolve_pitch, what is the fallback?</text>
+			<answer correct="true">The key signature, which provides default accidentals</answer>
+			<answer>Explicit accidentals such as ^F and _B</answer>
+			<answer>Measure accidentals from earlier in the measure</answer>
+			<answer>The tempo and unit note length</answer>
+		</question>
+		<question>
+			<text>In an ABC chord, do all notes share the same onset?</text>
+			<answer correct="true">Yes, they all start together</answer>
+			<answer>No, they start sequentially</answer>
+			<answer>Only the first two start together</answer>
+			<answer>Only the last two start together</answer>
+		</question>
+		<question>
+			<text>How are chords synthesized in code?</text>
+			<answer correct="true">Each pitch is synthesized separately, then mixed</answer>
+			<answer>All pitches are synthesized together in one waveform</answer>
+			<answer>Only the root pitch is synthesized, then copied</answer>
+			<answer>Only the highest pitch is synthesized, then shifted</answer>
+		</question>
+		<question>
+			<text>What does the += operator do in polyphonic mixing?</text>
+			<answer correct="true">It adds overlapping notes into the same samples</answer>
+			<answer>It replaces overlapping notes in the same samples</answer>
+			<answer>It subtracts overlapping notes from the same samples</answer>
+			<answer>It multiplies overlapping notes in the same samples</answer>
+		</question>
+		<question>
+			<text>What happens without a short fade in synthesis?</text>
+			<answer correct="true">A waveform can start or stop abruptly and create an audible click</answer>
+			<answer>A waveform can start or stop smoothly and create no audible click</answer>
+			<answer>A waveform can start or stop abruptly and create silence</answer>
+			<answer>A waveform can start or stop smoothly and create silence</answer>
+		</question>
+		<question>
+			<text>What does an attack/release envelope do?</text>
+			<answer correct="true">It shapes the start and end of the tone</answer>
+			<answer>It shapes the middle of the tone</answer>
+			<answer>It changes the frequency of the tone</answer>
+			<answer>It changes the waveform shape of the tone</answer>
+		</question>
+		<question>
+			<text>What are typical attack and release values?</text>
+			<answer correct="true">attack_seconds = 0.01, release_seconds = 0.03</answer>
+			<answer>attack_seconds = 0.03, release_seconds = 0.01</answer>
+			<answer>attack_seconds = 0.10, release_seconds = 0.30</answer>
+			<answer>attack_seconds = 0.30, release_seconds = 0.10</answer>
+		</question>
+		<question>
+			<text>What are the envelope stages?</text>
+			<answer correct="true">Attack, Hold, Release</answer>
+			<answer>Attack, Decay, Sustain</answer>
+			<answer>Hold, Decay, Release</answer>
+			<answer>Attack, Sustain, Release</answer>
+		</question>
+		<question>
+			<text>What is the high-level pipeline order?</text>
+			<answer correct="true">ABC source text → split header and body → parse musical meaning → build symbolic events → convert to frequencies and timing → sine-wave synthesis and polyphonic mix → WAV output</answer>
+			<answer>ABC source text → build symbolic events → split header and body → parse musical meaning → convert to frequencies and timing → sine-wave synthesis and polyphonic mix → WAV output</answer>
+			<answer>ABC source text → split header and body → build symbolic events → parse musical meaning → convert to frequencies and timing → sine-wave synthesis and polyphonic mix → WAV output</answer>
+			<answer>ABC source text → parse musical meaning → split header and body → build symbolic events → convert to frequencies and timing → sine-wave synthesis and polyphonic mix → WAV output</answer>
+		</question>
+		<question>
+			<text>Which of these are important classes or functions in the ABC pipeline?</text>
+			<answer correct="true">ApplicationConfig</answer>
+			<answer correct="true">AbcParser</answer>
+			<answer correct="true">SineWaveSynthesizer</answer>
+			<answer correct="true">AbcMusicApplication</answer>
+		</question>
+		<question>
+			<text>What does save_wav(audio, path) do?</text>
+			<answer correct="true">It writes a 16-bit PCM WAV file</answer>
+			<answer>It writes an 8-bit PCM WAV file</answer>
+			<answer>It writes a 24-bit PCM WAV file</answer>
+			<answer>It writes a 32-bit PCM WAV file</answer>
+		</question>
+		<question>
+			<text>What does plot_waveform(audio) do?</text>
+			<answer correct="true">It visualizes the signal</answer>
+			<answer>It plays the signal</answer>
+			<answer>It saves the signal</answer>
+			<answer>It parses the signal</answer>
+		</question>
+		<question>
+			<text>What does play_audio(audio) do?</text>
+			<answer correct="true">Optional playback with sounddevice</answer>
+			<answer>Optional playback with pydub</answer>
+			<answer>Optional playback with pygame</answer>
+			<answer>Optional playback with pyaudio</answer>
+		</question>
+		<question>
+			<text>What is the main function wiring order?</text>
+			<answer correct="true">parse → render → save → show → play</answer>
+			<answer>parse → save → render → show → play</answer>
+			<answer>render → parse → save → show → play</answer>
+			<answer>save → parse → render → show → play</answer>
+		</question>
+	</topic>
+	<topic name="ABC.Code">
+		<question>
+			<text>In split_abc, what does the function return?</text>
+			<answer correct="true">A tuple of header dictionary and body string</answer>
+			<answer>A tuple of body dictionary and header string</answer>
+			<answer>A list of header lines and body lines</answer>
+			<answer>A dictionary of body tokens and header tokens</answer>
+		</question>
+		<question>
+			<text>In split_abc, how is a header field detected?</text>
+			<answer correct="true">The line has length at least 2 and line[1] == ":"</answer>
+			<answer>The line has length at least 2 and line[0] == ":"</answer>
+			<answer>The line has length at least 3 and line[2] == ":"</answer>
+			<answer>The line has length at least 1 and line[0] == "%"</answer>
+		</question>
+		<question>
+			<text>In split_abc, what happens to lines starting with %?</text>
+			<answer correct="true">They are skipped</answer>
+			<answer>They are added to the body</answer>
+			<answer>They are added to the header</answer>
+			<answer>They raise an error</answer>
+		</question>
+		<question>
+			<text>In split_abc, how is the body assembled?</text>
+			<answer correct="true">By joining body lines with an empty string</answer>
+			<answer>By joining body lines with a space</answer>
+			<answer>By joining body lines with a newline</answer>
+			<answer>By joining body lines with a comma</answer>
+		</question>
+		<question>
+			<text>In validate_header, which fields are required?</text>
+			<answer correct="true">X, T, K</answer>
+			<answer>X, T, L</answer>
+			<answer>X, M, K</answer>
+			<answer>T, M, K</answer>
+		</question>
+		<question>
+			<text>In validate_header, what happens if L is missing?</text>
+			<answer correct="true">A warning is printed</answer>
+			<answer>An error is raised</answer>
+			<answer>Nothing happens</answer>
+			<answer>The default L:1/4 is inserted</answer>
+		</question>
+		<question>
+			<text>In parse_length_modifier, what does an empty string return?</text>
+			<answer correct="true">Fraction(1, 1)</answer>
+			<answer>Fraction(0, 1)</answer>
+			<answer>Fraction(1, 2)</answer>
+			<answer>Fraction(2, 1)</answer>
+		</question>
+		<question>
+			<text>In parse_length_modifier, what does "2" return?</text>
+			<answer correct="true">Fraction(2, 1)</answer>
+			<answer>Fraction(1, 2)</answer>
+			<answer>Fraction(2, 2)</answer>
+			<answer>Fraction(1, 1)</answer>
+		</question>
+		<question>
+			<text>In parse_length_modifier, what does "/" return?</text>
+			<answer correct="true">Fraction(1, 2)</answer>
+			<answer>Fraction(2, 1)</answer>
+			<answer>Fraction(1, 1)</answer>
+			<answer>Fraction(1, 4)</answer>
+		</question>
+		<question>
+			<text>In parse_length_modifier, what does "/4" return?</text>
+			<answer correct="true">Fraction(1, 4)</answer>
+			<answer>Fraction(4, 1)</answer>
+			<answer>Fraction(1, 2)</answer>
+			<answer>Fraction(4, 4)</answer>
+		</question>
+		<question>
+			<text>In parse_length_modifier, what does "3/2" return?</text>
+			<answer correct="true">Fraction(3, 2)</answer>
+			<answer>Fraction(2, 3)</answer>
+			<answer>Fraction(3, 1)</answer>
+			<answer>Fraction(1, 3)</answer>
+		</question>
+		<question>
+			<text>In abc_duration_to_beats, what is returned?</text>
+			<answer correct="true">The duration in beats as a float</answer>
+			<answer>The duration in whole notes as a Fraction</answer>
+			<answer>The duration in seconds as a float</answer>
+			<answer>The duration in measures as an integer</answer>
+		</question>
+		<question>
+			<text>In abc_duration_to_beats, how is the whole-note fraction computed?</text>
+			<answer correct="true">whole_note_fraction = unit_length * modifier</answer>
+			<answer>whole_note_fraction = unit_length / modifier</answer>
+			<answer>whole_note_fraction = modifier / unit_length</answer>
+			<answer>whole_note_fraction = unit_length + modifier</answer>
+		</question>
+		<question>
+			<text>In abc_duration_to_beats, how is the result converted to beats?</text>
+			<answer correct="true">float(whole_note_fraction * 4)</answer>
+			<answer>float(whole_note_fraction * 2)</answer>
+			<answer>float(whole_note_fraction / 4)</answer>
+			<answer>float(whole_note_fraction / 2)</answer>
+		</question>
+		<question>
+			<text>In ABC_NOTE_PATTERN, which named group captures the accidental?</text>
+			<answer correct="true">accidental</answer>
+			<answer>letter</answer>
+			<answer>octave</answer>
+			<answer>length</answer>
+		</question>
+		<question>
+			<text>In ABC_NOTE_PATTERN, which characters are captured by the letter group?</text>
+			<answer correct="true">[A-Ga-gz]</answer>
+			<answer>[A-Ga-g]</answer>
+			<answer>[A-Za-z]</answer>
+			<answer>[A-Gz]</answer>
+		</question>
+		<question>
+			<text>In ABC_NOTE_PATTERN, which characters are captured by the octave group?</text>
+			<answer correct="true">[,']*</answer>
+			<answer>[',]*</answer>
+			<answer>[,']+</answer>
+			<answer>[',]+</answer>
+		</question>
+		<question>
+			<text>In ABC_NOTE_PATTERN, which length patterns are matched?</text>
+			<answer correct="true">\d+(?:/\d+)?|/\d+|/?</answer>
+			<answer>\d+(?:/\d+)*|/\d+|/?</answer>
+			<answer>\d+(?:/\d+)?|\d+/|/?</answer>
+			<answer>\d+(?:/\d+)*|\d+/|/?</answer>
+		</question>
+		<question>
+			<text>In note_name_to_frequency, what is the default reference A4 frequency?</text>
+			<answer correct="true">440.0 Hz</answer>
+			<answer>432.0 Hz</answer>
+			<answer>415.0 Hz</answer>
+			<answer>450.0 Hz</answer>
+		</question>
+		<question>
+			<text>In note_name_to_frequency, what does semitone_offset represent?</text>
+			<answer correct="true">How many semitones from A4, positive being higher</answer>
+			<answer>How many semitones from C4, positive being higher</answer>
+			<answer>How many octaves from A4, positive being higher</answer>
+			<answer>How many cents from A4, positive being higher</answer>
+		</question>
+		<question>
+			<text>What is the equal temperament formula used in note_name_to_frequency?</text>
+			<answer correct="true">frequency = 440.0 × 2^(semitone_offset / 12)</answer>
+			<answer>frequency = 440.0 × 2^(semitone_offset / 1200)</answer>
+			<answer>frequency = 440.0 × 2^(semitone_offset / 100)</answer>
+			<answer>frequency = 440.0 × 2^(semitone_offset / 24)</answer>
+		</question>
+		<question>
+			<text>What frequency does A4 have?</text>
+			<answer correct="true">440 Hz</answer>
+			<answer>220 Hz</answer>
+			<answer>880 Hz</answer>
+			<answer>660 Hz</answer>
+		</question>
+		<question>
+			<text>What frequency does A5 have?</text>
+			<answer correct="true">880 Hz</answer>
+			<answer>440 Hz</answer>
+			<answer>1760 Hz</answer>
+			<answer>220 Hz</answer>
+		</question>
+		<question>
+			<text>What frequency does A3 have?</text>
+			<answer correct="true">220 Hz</answer>
+			<answer>440 Hz</answer>
+			<answer>110 Hz</answer>
+			<answer>330 Hz</answer>
+		</question>
+		<question>
+			<text>In body parsing, how are sequential notes handled?</text>
+			<answer correct="true">They get new onsets</answer>
+			<answer>They share the same onset</answer>
+			<answer>They are skipped</answer>
+			<answer>They become rests</answer>
+		</question>
+		<question>
+			<text>In body parsing, how is a chord handled?</text>
+			<answer correct="true">It stores multiple pitches in one event</answer>
+			<answer>It stores multiple onsets in one event</answer>
+			<answer>It stores multiple rests in one event</answer>
+			<answer>It stores multiple tempos in one event</answer>
+		</question>
+		<question>
+			<text>In body parsing, how is a rest handled?</text>
+			<answer correct="true">It becomes a special event whose pitch tuple is ('REST',)</answer>
+			<answer>It becomes a special event whose pitch tuple is ('C4',)</answer>
+			<answer>It becomes a special event whose pitch tuple is ('',)</answer>
+			<answer>It becomes a special event whose pitch tuple is ('Z',)</answer>
+		</question>
+		<question>
+			<text>What is the MusicalEvent for C2 in the example?</text>
+			<answer correct="true">pitches=('C4',), onset_beats=0.0, duration_beats=1.0</answer>
+			<answer>pitches=('C4',), onset_beats=1.0, duration_beats=0.0</answer>
+			<answer>pitches=('C5',), onset_beats=0.0, duration_beats=1.0</answer>
+			<answer>pitches=('C3',), onset_beats=0.0, duration_beats=1.0</answer>
+		</question>
+		<question>
+			<text>What is the MusicalEvent for G4 in the example?</text>
+			<answer correct="true">pitches=('G4',), onset_beats=4.0, duration_beats=2.0</answer>
+			<answer>pitches=('G4',), onset_beats=2.0, duration_beats=4.0</answer>
+			<answer>pitches=('G5',), onset_beats=4.0, duration_beats=2.0</answer>
+			<answer>pitches=('G3',), onset_beats=4.0, duration_beats=2.0</answer>
+		</question>
+		<question>
+			<text>What is the MusicalEvent for z2 in the example?</text>
+			<answer correct="true">pitches=('REST',), onset_beats=7.0, duration_beats=1.0</answer>
+			<answer>pitches=('REST',), onset_beats=1.0, duration_beats=7.0</answer>
+			<answer>pitches=('C4',), onset_beats=7.0, duration_beats=1.0</answer>
+			<answer>pitches=('Z',), onset_beats=7.0, duration_beats=1.0</answer>
+		</question>
+		<question>
+			<text>What is the MusicalEvent for [CEG]4 in the example?</text>
+			<answer correct="true">pitches=('C4','E4','G4'), onset_beats=8.0, duration_beats=2.0</answer>
+			<answer>pitches=('C4','E4','G4'), onset_beats=2.0, duration_beats=8.0</answer>
+			<answer>pitches=('C5','E5','G5'), onset_beats=8.0, duration_beats=2.0</answer>
+			<answer>pitches=('C4','E4','G5'), onset_beats=8.0, duration_beats=2.0</answer>
+		</question>
+		<question>
+			<text>In _synthesize_tone, how are the number of samples chosen?</text>
+			<answer correct="true">max(1, int(round(duration_seconds * sample_rate)))</answer>
+			<answer>max(0, int(round(duration_seconds * sample_rate)))</answer>
+			<answer>int(round(duration_seconds / sample_rate))</answer>
+			<answer>int(round(sample_rate / duration_seconds))</answer>
+		</question>
+		<question>
+			<text>In _synthesize_tone, how is the time axis built?</text>
+			<answer correct="true">np.arange(number_of_samples) / sample_rate</answer>
+			<answer>np.arange(number_of_samples) * sample_rate</answer>
+			<answer>np.arange(sample_rate) / number_of_samples</answer>
+			<answer>np.arange(sample_rate) * number_of_samples</answer>
+		</question>
+		<question>
+			<text>In _synthesize_tone, how is the sine wave generated?</text>
+			<answer correct="true">amplitude * np.sin(2.0 * np.pi * frequency_hz * time)</answer>
+			<answer>amplitude * np.sin(np.pi * frequency_hz * time)</answer>
+			<answer>amplitude * np.cos(2.0 * np.pi * frequency_hz * time)</answer>
+			<answer>amplitude * np.sin(2.0 * frequency_hz * time)</answer>
+		</question>
+		<question>
+			<text>In _synthesize_tone, what is applied before returning?</text>
+			<answer correct="true">An envelope</answer>
+			<answer>A frequency shift</answer>
+			<answer>A waveform change</answer>
+			<answer>A rest insertion</answer>
+		</question>
+		<question>
+			<text>In polyphonic mixing, what is the initial output array?</text>
+			<answer correct="true">np.zeros(total_samples, dtype=np.float64)</answer>
+			<answer>np.ones(total_samples, dtype=np.float64)</answer>
+			<answer>np.empty(total_samples, dtype=np.float64)</answer>
+			<answer>np.zeros(total_samples, dtype=np.float32)</answer>
+		</question>
+		<question>
+			<text>In polyphonic mixing, what is skipped?</text>
+			<answer correct="true">Rests</answer>
+			<answer>Chords</answer>
+			<answer>Notes with accidentals</answer>
+			<answer>Notes with length modifiers</answer>
+		</question>
+		<question>
+			<text>In polyphonic mixing, how are tones added to output?</text>
+			<answer correct="true">output[start_sample:end_sample] += tone[:available_samples]</answer>
+			<answer>output[start_sample:end_sample] = tone[:available_samples]</answer>
+			<answer>output[start_sample:end_sample] -= tone[:available_samples]</answer>
+			<answer>output[start_sample:end_sample] *= tone[:available_samples]</answer>
+		</question>
+		<question>
+			<text>In the chord mixing example, which frequencies are mixed?</text>
+			<answer correct="true">C4 (261.6 Hz) + E4 (329.6 Hz) + G4 (392.0 Hz)</answer>
+			<answer>C4 (261.6 Hz) + E4 (329.6 Hz) + G4 (440.0 Hz)</answer>
+			<answer>C4 (261.6 Hz) + F4 (349.2 Hz) + A4 (440.0 Hz)</answer>
+			<answer>C4 (261.6 Hz) + E4 (329.6 Hz) + B4 (493.9 Hz)</answer>
+		</question>
+		<question>
+			<text>In the final orchestration, what is created?</text>
+			<answer correct="true">config = ApplicationConfig()</answer>
+			<answer>config = AbcParser()</answer>
+			<answer>config = SineWaveSynthesizer()</answer>
+			<answer>config = AbcMusicApplication()</answer>
+		</question>
+		<question>
+			<text>In the final orchestration, what is built?</text>
+			<answer correct="true">application = build_application(config)</answer>
+			<answer>application = build_config(config)</answer>
+			<answer>application = build_parser(config)</answer>
+			<answer>application = build_synthesizer(config)</answer>
+		</question>
+		<question>
+			<text>In the final orchestration, what is run?</text>
+			<answer correct="true">application.run(ABC_TUNE)</answer>
+			<answer>application.run(config)</answer>
+			<answer>application.run(header)</answer>
+			<answer>application.run(body)</answer>
+		</question>
+		<question>
+			<text>In the complete ABC example, what is the title?</text>
+			<answer correct="true">Chinese Dance</answer>
+			<answer>Chinese Tune</answer>
+			<answer>Japanese Dance</answer>
+			<answer>Korean Dance</answer>
+		</question>
+		<question>
+			<text>In the complete ABC example, what is the tempo?</text>
+			<answer correct="true">Q:1/4=120</answer>
+			<answer>Q:1/4=100</answer>
+			<answer>Q:1/4=140</answer>
+			<answer>Q:1/4=80</answer>
+		</question>
+		<question>
+			<text>In the complete ABC example, what is the meter?</text>
+			<answer correct="true">M:2/4</answer>
+			<answer>M:4/4</answer>
+			<answer>M:6/8</answer>
+			<answer>M:3/4</answer>
+		</question>
+		<question>
+			<text>In the complete ABC example, what is the unit note length?</text>
+			<answer correct="true">L:1/16</answer>
+			<answer>L:1/8</answer>
+			<answer>L:1/4</answer>
+			<answer>L:1/32</answer>
+		</question>
+		<question>
+			<text>In the complete ABC example, what is the key?</text>
+			<answer correct="true">K:A</answer>
+			<answer>K:C</answer>
+			<answer>K:D</answer>
+			<answer>K:G</answer>
+		</question>
+		<question>
+			<text>What can ABC combine in one compact text format?</text>
+			<answer correct="true">Metadata, pitches, durations, rhythm, and structure</answer>
+			<answer>Metadata, audio samples, buffers, and bit depth</answer>
+			<answer>Only pitches and durations, with no metadata</answer>
+			<answer>Only rhythm and structure, with no pitches</answer>
+		</question>
+		<question>
+			<text>How can chords be represented in ABC?</text>
+			<answer correct="true">For example [CEG]2</answer>
+			<answer>For example (CEG)2</answer>
+			<answer>For example {CEG}2</answer>
+			<answer>For example &lt;CEG&gt;2</answer>
+		</question>
+		<question>
+			<text>Which URL is a dataset for ABC tunes?</text>
+			<answer correct="true">http://abcnotation.com/search</answer>
+			<answer>http://abcnotation.com/examples</answer>
+			<answer>http://www.lesession.co.uk/abc/abc_notation.htm</answer>
+			<answer>https://zn-live.zupfnoter.de/</answer>
+		</question>
+		<question>
+			<text>Which URL is a tutorial for ABC notation?</text>
+			<answer correct="true">http://www.lesession.co.uk/abc/abc_notation.htm</answer>
+			<answer>http://abcnotation.com/search</answer>
+			<answer>http://abcnotation.com/examples</answer>
+			<answer>https://zn-live.zupfnoter.de/</answer>
+		</question>
+		<question>
+			<text>Which URL is an online editor for ABC?</text>
+			<answer correct="true">https://zn-live.zupfnoter.de/</answer>
+			<answer>http://abcnotation.com/search</answer>
+			<answer>http://abcnotation.com/examples</answer>
+			<answer>http://www.lesession.co.uk/abc/abc_notation.htm</answer>
+		</question>
+	</topic>
+</quiz>

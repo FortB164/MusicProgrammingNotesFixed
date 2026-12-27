@@ -1,0 +1,856 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  FORMAT GUIDE
+  - <quiz title="..."> is the root.
+  - <topic name="..."> groups questions. Pick topics in the app before starting.
+  - <question> needs one <text> and 2-4 answers.
+  - Mark right answers with correct="true". One correct = single choice,
+    more than one = "select all that apply" (must pick exactly the right set).
+  - Special characters must be escaped: & = &amp;  < = &lt;  > = &gt;
+-->
+<quiz title="CS322 Topic 1 Mega Quiz">
+	<topic name="Intro.Explanations">
+		<question>
+			<text>What is the correct order of the sound-to-audio signal chain?</text>
+			<answer correct="true">Vibrating source → propagates through medium → reaches auditory system → may produce auditory sensation</answer>
+			<answer>Vibrating source → reaches auditory system → propagates through medium → may produce auditory sensation</answer>
+			<answer>Propagates through medium → vibrating source → reaches auditory system → may produce auditory sensation</answer>
+			<answer>Vibrating source → propagates through medium → may produce auditory sensation → reaches auditory system</answer>
+		</question>
+		<question>
+			<text>What does a vibrating source produce?</text>
+			<answer correct="true">Sound</answer>
+			<answer>Light</answer>
+			<answer>Heat</answer>
+			<answer>Electricity</answer>
+		</question>
+		<question>
+			<text>Sound propagates through a medium as what kind of wave?</text>
+			<answer correct="true">A mechanical wave consisting of pressure variations</answer>
+			<answer>An electromagnetic wave consisting of field variations</answer>
+			<answer>A gravitational wave consisting of spacetime variations</answer>
+			<answer>A transverse wave consisting of light variations</answer>
+		</question>
+		<question>
+			<text>Which property of a sound wave is linked to loudness?</text>
+			<answer correct="true">Amplitude</answer>
+			<answer>Period</answer>
+			<answer>Wavelength</answer>
+			<answer>Waveform</answer>
+		</question>
+		<question>
+			<text>Which property of a sound wave is linked to pitch?</text>
+			<answer>Amplitude</answer>
+			<answer>Period</answer>
+			<answer>Wavelength</answer>
+			<answer correct="true">Frequency</answer>
+		</question>
+		<question>
+			<text>Which property of a sound wave is linked to timbre and harmonic content?</text>
+			<answer>Amplitude</answer>
+			<answer>Frequency</answer>
+			<answer correct="true">Waveform</answer>
+			<answer>Period</answer>
+		</question>
+		<question>
+			<text>What does 1 Hz mean?</text>
+			<answer correct="true">1 complete cycle in 1 second</answer>
+			<answer>1 complete cycle in 2 seconds</answer>
+			<answer>2 complete cycles in 1 second</answer>
+			<answer>4 complete cycles in 1 second</answer>
+		</question>
+		<question>
+			<text>Higher frequency means what?</text>
+			<answer correct="true">More cycles per second and higher pitch</answer>
+			<answer>Fewer cycles per second and lower pitch</answer>
+			<answer>More cycles per second and lower pitch</answer>
+			<answer>Fewer cycles per second and higher pitch</answer>
+		</question>
+		<question>
+			<text>What happens when amplitude is scaled by 0?</text>
+			<answer correct="true">Silence</answer>
+			<answer>Quieter signal</answer>
+			<answer>No change</answer>
+			<answer>Louder signal</answer>
+		</question>
+		<question>
+			<text>What happens when amplitude is scaled by a factor between 0 and 1?</text>
+			<answer>Silence</answer>
+			<answer correct="true">Quieter signal</answer>
+			<answer>No change</answer>
+			<answer>Louder signal</answer>
+		</question>
+		<question>
+			<text>What happens when amplitude is scaled by 1?</text>
+			<answer>Silence</answer>
+			<answer>Quieter signal</answer>
+			<answer correct="true">No change</answer>
+			<answer>Louder signal</answer>
+		</question>
+		<question>
+			<text>What happens when amplitude is scaled by a factor greater than 1?</text>
+			<answer>Silence</answer>
+			<answer>Quieter signal</answer>
+			<answer>No change</answer>
+			<answer correct="true">Louder signal</answer>
+		</question>
+		<question>
+			<text>What does changing amplitude in programming usually involve?</text>
+			<answer correct="true">Multiplying the signal by a scaling factor</answer>
+			<answer>Adding a constant to the signal</answer>
+			<answer>Dividing the signal by frequency</answer>
+			<answer>Subtracting time from the signal</answer>
+		</question>
+		<question>
+			<text>Which factors affect perceived loudness besides amplitude?</text>
+			<answer correct="true">Frequency</answer>
+			<answer correct="true">Duration</answer>
+			<answer correct="true">Hearing sensitivity</answer>
+			<answer>Wavelength</answer>
+		</question>
+		<question>
+			<text>What does the outer ear do?</text>
+			<answer correct="true">Collects sound</answer>
+			<answer>Converts vibrations into signals</answer>
+			<answer>Processes signals to perceive loudness</answer>
+			<answer>Generates sound</answer>
+		</question>
+		<question>
+			<text>What does the inner ear do?</text>
+			<answer>Collects sound</answer>
+			<answer correct="true">Converts vibrations into signals</answer>
+			<answer>Processes signals to perceive loudness</answer>
+			<answer>Generates sound</answer>
+		</question>
+		<question>
+			<text>What does the brain do in hearing?</text>
+			<answer>Collects sound</answer>
+			<answer>Converts vibrations into signals</answer>
+			<answer correct="true">Processes signals to perceive loudness</answer>
+			<answer>Generates sound</answer>
+		</question>
+		<question>
+			<text>Why use decibels?</text>
+			<answer correct="true">They make very large ranges of signal levels easier to describe</answer>
+			<answer>They make very small ranges of signal levels easier to describe</answer>
+			<answer>They make very large ranges of signal levels harder to describe</answer>
+			<answer>They make very small ranges of signal levels harder to describe</answer>
+		</question>
+		<question>
+			<text>What does 0 dB change mean?</text>
+			<answer correct="true">No change relative to the reference level</answer>
+			<answer>Silence relative to the reference level</answer>
+			<answer>Increase relative to the reference level</answer>
+			<answer>Decrease relative to the reference level</answer>
+		</question>
+		<question>
+			<text>What does a positive dB change mean?</text>
+			<answer>No change relative to the reference level</answer>
+			<answer correct="true">Increase in level</answer>
+			<answer>Decrease in level</answer>
+			<answer>Silence</answer>
+		</question>
+		<question>
+			<text>What does a negative dB change mean?</text>
+			<answer>No change relative to the reference level</answer>
+			<answer>Increase in level</answer>
+			<answer correct="true">Decrease in level</answer>
+			<answer>Silence</answer>
+		</question>
+		<question>
+			<text>Does 0 dB necessarily mean silence?</text>
+			<answer>Yes</answer>
+			<answer correct="true">No</answer>
+		</question>
+		<question>
+			<text>Approximately how many dB corresponds to doubling or halving the amplitude ratio?</text>
+			<answer>3 dB</answer>
+			<answer correct="true">6 dB</answer>
+			<answer>10 dB</answer>
+			<answer>20 dB</answer>
+		</question>
+		<question>
+			<text>What influences timbre?</text>
+			<answer correct="true">Harmonic content</answer>
+			<answer correct="true">Waveform shape</answer>
+			<answer correct="true">Temporal envelope (optional)</answer>
+			<answer>Frequency only</answer>
+		</question>
+		<question>
+			<text>What is bright timbre often associated with?</text>
+			<answer correct="true">Excitement or energy</answer>
+			<answer>Calmness or warmth</answer>
+			<answer>Silence</answer>
+			<answer>Lower pitch</answer>
+		</question>
+		<question>
+			<text>What is mellow timbre often associated with?</text>
+			<answer>Excitement or energy</answer>
+			<answer correct="true">Calmness or warmth</answer>
+			<answer>Silence</answer>
+			<answer>Higher pitch</answer>
+		</question>
+		<question>
+			<text>Why is timbre important in music programming?</text>
+			<answer correct="true">Creates unique digital instruments</answer>
+			<answer correct="true">Shapes the character of music production and sound design</answer>
+			<answer correct="true">Helps simulate acoustic instruments realistically</answer>
+			<answer>Increases frequency</answer>
+		</question>
+		<question>
+			<text>How do humans perceive pitch primarily?</text>
+			<answer correct="true">In terms of frequency ratios rather than equal frequency differences</answer>
+			<answer>In terms of equal frequency differences rather than frequency ratios</answer>
+			<answer>In terms of amplitude ratios rather than equal amplitude differences</answer>
+			<answer>In terms of equal amplitude differences rather than amplitude ratios</answer>
+		</question>
+		<question>
+			<text>Is the perceived interval between 100 Hz and 200 Hz an octave?</text>
+			<answer correct="true">Yes</answer>
+			<answer>No</answer>
+		</question>
+		<question>
+			<text>Is the perceived interval between 1000 Hz and 2000 Hz an octave?</text>
+			<answer correct="true">Yes</answer>
+			<answer>No</answer>
+		</question>
+		<question>
+			<text>What is a simple tone?</text>
+			<answer>A complex tone containing a fundamental frequency and harmonics</answer>
+			<answer correct="true">A sine wave containing only the fundamental frequency</answer>
+			<answer>A square wave containing only odd harmonics</answer>
+			<answer>A sawtooth wave containing all harmonics</answer>
+		</question>
+		<question>
+			<text>What is a complex tone?</text>
+			<answer>A sine wave containing only the fundamental frequency</answer>
+			<answer correct="true">A tone containing a fundamental frequency and harmonics</answer>
+			<answer>A triangle wave containing only even harmonics</answer>
+			<answer>A noise signal containing random frequencies</answer>
+		</question>
+		<question>
+			<text>What are the note names for 440 Hz and 880 Hz?</text>
+			<answer correct="true">A4 and A5</answer>
+			<answer>A3 and A4</answer>
+			<answer>A5 and A6</answer>
+			<answer>A4 and A6</answer>
+		</question>
+		<question>
+			<text>Is an octave defined by a frequency ratio or a fixed frequency difference?</text>
+			<answer correct="true">A frequency ratio</answer>
+			<answer>A fixed frequency difference</answer>
+		</question>
+		<question>
+			<text>Which of these is one octave?</text>
+			<answer correct="true">100 Hz to 200 Hz</answer>
+			<answer>1000 Hz to 1100 Hz</answer>
+			<answer>100 Hz to 150 Hz</answer>
+			<answer>200 Hz to 300 Hz</answer>
+		</question>
+		<question>
+			<text>Which of these is NOT one octave?</text>
+			<answer>100 Hz to 200 Hz</answer>
+			<answer correct="true">1000 Hz to 1100 Hz</answer>
+			<answer>1000 Hz to 2000 Hz</answer>
+			<answer>200 Hz to 400 Hz</answer>
+		</question>
+		<question>
+			<text>Do equal frequency differences produce equal pitch intervals?</text>
+			<answer>Yes</answer>
+			<answer correct="true">No</answer>
+		</question>
+		<question>
+			<text>Do equal frequency ratios produce equal octave intervals?</text>
+			<answer correct="true">Yes</answer>
+			<answer>No</answer>
+		</question>
+		<question>
+			<text>How many semitones are in one octave in twelve-tone equal temperament?</text>
+			<answer>6</answer>
+			<answer correct="true">12</answer>
+			<answer>100</answer>
+			<answer>1200</answer>
+		</question>
+		<question>
+			<text>How many cents are in one semitone?</text>
+			<answer>12</answer>
+			<answer correct="true">100</answer>
+			<answer>1200</answer>
+			<answer>2</answer>
+		</question>
+		<question>
+			<text>How many cents are in one octave?</text>
+			<answer>12</answer>
+			<answer>100</answer>
+			<answer correct="true">1200</answer>
+			<answer>2</answer>
+		</question>
+		<question>
+			<text>What is rhythm?</text>
+			<answer correct="true">Organisation of sound and silence in time</answer>
+			<answer>Sequence of pitches creating a recognisable tune</answer>
+			<answer>Multiple notes played at the same time</answer>
+			<answer>Unique tone colour or quality</answer>
+		</question>
+		<question>
+			<text>What is melody?</text>
+			<answer>Organisation of sound and silence in time</answer>
+			<answer correct="true">Sequence of pitches creating a recognisable tune</answer>
+			<answer>Multiple notes played at the same time</answer>
+			<answer>Unique tone colour or quality</answer>
+		</question>
+		<question>
+			<text>What is harmony?</text>
+			<answer>Organisation of sound and silence in time</answer>
+			<answer>Sequence of pitches creating a recognisable tune</answer>
+			<answer correct="true">Multiple notes played at the same time</answer>
+			<answer>Unique tone colour or quality</answer>
+		</question>
+		<question>
+			<text>What is timbre?</text>
+			<answer>Organisation of sound and silence in time</answer>
+			<answer>Sequence of pitches creating a recognisable tune</answer>
+			<answer>Multiple notes played at the same time</answer>
+			<answer correct="true">Unique tone colour or quality, such as differences between instruments</answer>
+		</question>
+		<question>
+			<text>What does acoustics focus on?</text>
+			<answer correct="true">Physical sound</answer>
+			<answer>Perceived sound</answer>
+			<answer>Both physical and perceived sound</answer>
+			<answer>Neither physical nor perceived sound</answer>
+		</question>
+		<question>
+			<text>What does psychoacoustics focus on?</text>
+			<answer>Physical sound</answer>
+			<answer correct="true">Perceived sound</answer>
+			<answer>Both physical and perceived sound</answer>
+			<answer>Neither physical nor perceived sound</answer>
+		</question>
+		<question>
+			<text>Can the same physical sound be perceived differently?</text>
+			<answer correct="true">Yes, depending on hearing, context, and experience</answer>
+			<answer>No, it is always perceived the same way regardless of hearing, context, or experience</answer>
+		</question>
+		<question>
+			<text>What kind of structure does musical sound generally have?</text>
+			<answer correct="true">A more regular or periodic structure</answer>
+			<answer>An irregular or random structure</answer>
+		</question>
+		<question>
+			<text>What kind of structure does noise often have?</text>
+			<answer>A more regular or periodic structure</answer>
+			<answer correct="true">An irregular or random structure</answer>
+		</question>
+		<question>
+			<text>Does musical sound often have a definite pitch?</text>
+			<answer correct="true">Yes</answer>
+			<answer>No</answer>
+		</question>
+		<question>
+			<text>Does noise often lack a definite pitch?</text>
+			<answer correct="true">Yes</answer>
+			<answer>No</answer>
+		</question>
+		<question>
+			<text>What is noise used creatively to generate?</text>
+			<answer correct="true">Drum sounds</answer>
+			<answer correct="true">Wind effects</answer>
+			<answer correct="true">Textures</answer>
+			<answer correct="true">Risers</answer>
+			<answer correct="true">Special effects</answer>
+		</question>
+		<question>
+			<text>What does the wave library do?</text>
+			<answer correct="true">Reads and writes WAV files; provides information such as sampling rate and number of channels</answer>
+			<answer>Reads, writes, and edits audio files; supports reversing, fading, and volume changes</answer>
+			<answer>Reads and writes audio files in supported formats</answer>
+			<answer>Supports audio playback and recording from a microphone</answer>
+			<answer>Supports audio playback</answer>
+		</question>
+		<question>
+			<text>What does the pydub library do?</text>
+			<answer>Reads and writes WAV files; provides information such as sampling rate and number of channels</answer>
+			<answer correct="true">Reads, writes, and edits audio files; supports operations such as reversing, fading in or out, and changing volume</answer>
+			<answer>Reads and writes audio files in supported formats</answer>
+			<answer>Supports audio playback and recording from a microphone</answer>
+			<answer>Supports audio playback</answer>
+		</question>
+		<question>
+			<text>What does the soundfile library do?</text>
+			<answer>Reads and writes WAV files; provides information such as sampling rate and number of channels</answer>
+			<answer>Reads, writes, and edits audio files; supports reversing, fading, and volume changes</answer>
+			<answer correct="true">Reads and writes audio files in supported formats</answer>
+			<answer>Supports audio playback and recording from a microphone</answer>
+			<answer>Supports audio playback</answer>
+		</question>
+		<question>
+			<text>What does the pyaudio library do?</text>
+			<answer>Reads and writes WAV files; provides information such as sampling rate and number of channels</answer>
+			<answer>Reads, writes, and edits audio files; supports reversing, fading, and volume changes</answer>
+			<answer>Reads and writes audio files in supported formats</answer>
+			<answer correct="true">Supports audio playback and recording from a microphone</answer>
+			<answer>Supports audio playback</answer>
+		</question>
+		<question>
+			<text>What does the pygame library do?</text>
+			<answer>Reads and writes WAV files; provides information such as sampling rate and number of channels</answer>
+			<answer>Reads, writes, and edits audio files; supports reversing, fading, and volume changes</answer>
+			<answer>Reads and writes audio files in supported formats</answer>
+			<answer>Supports audio playback and recording from a microphone</answer>
+			<answer correct="true">Supports audio playback</answer>
+		</question>
+	</topic>
+	<topic name="Intro.Definitions">
+		<question>
+			<text>What is sound?</text>
+			<answer correct="true">A mechanical disturbance that propagates through a medium</answer>
+			<answer>An analogue or digital representation of sound</answer>
+			<answer>A logarithmic way of expressing relative level</answer>
+			<answer>The shape of a wave</answer>
+		</question>
+		<question>
+			<text>What is an audio signal?</text>
+			<answer>Continuous in time and amplitude</answer>
+			<answer correct="true">An analogue or digital representation of sound</answer>
+			<answer>Sampled in time and stored in digital form</answer>
+			<answer>The magnitude of a wave</answer>
+		</question>
+		<question>
+			<text>What is an analogue signal?</text>
+			<answer correct="true">Continuous in time and amplitude</answer>
+			<answer>Sampled in time and stored in digital form</answer>
+			<answer>A logarithmic way of expressing relative level</answer>
+			<answer>The shape of a wave</answer>
+		</question>
+		<question>
+			<text>What is a digital signal?</text>
+			<answer>Continuous in time and amplitude</answer>
+			<answer correct="true">Sampled in time and stored and processed in digital form</answer>
+			<answer>The magnitude of a wave</answer>
+			<answer>The physical length of one cycle</answer>
+		</question>
+		<question>
+			<text>What is amplitude (A)?</text>
+			<answer>The time required for one complete cycle</answer>
+			<answer>The physical length of one cycle</answer>
+			<answer correct="true">The magnitude of a wave</answer>
+			<answer>The number of cycles per second</answer>
+		</question>
+		<question>
+			<text>What is period (T)?</text>
+			<answer correct="true">The time required for one complete cycle</answer>
+			<answer>The physical length of one cycle</answer>
+			<answer>The magnitude of a wave</answer>
+			<answer>The number of cycles per second</answer>
+		</question>
+		<question>
+			<text>What is wavelength (λ)?</text>
+			<answer>The time required for one complete cycle</answer>
+			<answer correct="true">The physical length of one cycle</answer>
+			<answer>The magnitude of a wave</answer>
+			<answer>The shape of a wave</answer>
+		</question>
+		<question>
+			<text>What is frequency (f)?</text>
+			<answer>The magnitude of a wave</answer>
+			<answer>The shape of a wave</answer>
+			<answer correct="true">The number of cycles per second</answer>
+			<answer>The time required for one complete cycle</answer>
+		</question>
+		<question>
+			<text>What is waveform?</text>
+			<answer>The number of cycles per second</answer>
+			<answer correct="true">The shape of a wave</answer>
+			<answer>The magnitude of a wave</answer>
+			<answer>The physical length of one cycle</answer>
+		</question>
+		<question>
+			<text>What is loudness?</text>
+			<answer correct="true">The perceptual attribute by which sounds are judged from quiet to loud</answer>
+			<answer>The perceptual attribute by which sounds can be ordered from low to high</answer>
+			<answer>A logarithmic way of expressing relative level</answer>
+			<answer>The shape of a wave</answer>
+		</question>
+		<question>
+			<text>What is a decibel (dB)?</text>
+			<answer>The magnitude of a wave</answer>
+			<answer correct="true">A logarithmic way of expressing relative level or change between sounds or signals</answer>
+			<answer>The perceptual attribute by which sounds are judged from quiet to loud</answer>
+			<answer>The shape of a wave</answer>
+		</question>
+		<question>
+			<text>What is timbre?</text>
+			<answer correct="true">Distinguishes sounds by their "colour", influenced by harmonic content and waveform shape</answer>
+			<answer>The perceptual attribute by which sounds can be ordered from low to high</answer>
+			<answer>The perceptual attribute by which sounds are judged from quiet to loud</answer>
+			<answer>The organisation of sound and silence in time</answer>
+		</question>
+		<question>
+			<text>What is pitch?</text>
+			<answer>The perceptual attribute by which sounds are judged from quiet to loud</answer>
+			<answer correct="true">The perceptual attribute by which sounds can be ordered from low to high</answer>
+			<answer>The shape of a wave</answer>
+			<answer>The number of cycles per second</answer>
+		</question>
+		<question>
+			<text>What is an octave?</text>
+			<answer correct="true">The interval between two frequencies where one is twice the other (ratio 2:1)</answer>
+			<answer>The interval between two adjacent musical notes (ratio 2:1)</answer>
+			<answer>One hundredth of a semitone</answer>
+			<answer>Intentionally organised sound and silence</answer>
+		</question>
+		<question>
+			<text>What is a semitone?</text>
+			<answer>The interval between two frequencies where one is twice the other</answer>
+			<answer correct="true">The interval between two adjacent musical notes</answer>
+			<answer>One hundredth of a semitone</answer>
+			<answer>The organisation of sound and silence in time</answer>
+		</question>
+		<question>
+			<text>What is a cent?</text>
+			<answer>The interval between two adjacent musical notes</answer>
+			<answer>The interval between two frequencies where one is twice the other</answer>
+			<answer correct="true">One hundredth of a semitone</answer>
+			<answer>A logarithmic way of expressing relative level</answer>
+		</question>
+		<question>
+			<text>What is music (for this module)?</text>
+			<answer correct="true">Intentionally organised sound and silence used for musical expression or interaction</answer>
+			<answer>The combination of multiple notes played at the same time</answer>
+			<answer>A sequence of pitches that creates a recognisable tune</answer>
+			<answer>The organisation of sound and silence in time</answer>
+		</question>
+		<question>
+			<text>What is rhythm?</text>
+			<answer>A sequence of pitches that creates a recognisable tune</answer>
+			<answer>The combination of multiple notes played at the same time</answer>
+			<answer correct="true">The organisation of sound and silence in time</answer>
+			<answer>Intentionally organised sound and silence</answer>
+		</question>
+		<question>
+			<text>What is melody?</text>
+			<answer correct="true">A sequence of pitches that creates a recognisable tune</answer>
+			<answer>The combination of multiple notes played at the same time</answer>
+			<answer>The organisation of sound and silence in time</answer>
+			<answer>The shape of a wave</answer>
+		</question>
+		<question>
+			<text>What is harmony?</text>
+			<answer>A sequence of pitches that creates a recognisable tune</answer>
+			<answer correct="true">The combination of multiple notes played at the same time</answer>
+			<answer>The organisation of sound and silence in time</answer>
+			<answer>The perceptual attribute by which sounds can be ordered from low to high</answer>
+		</question>
+		<question>
+			<text>What does acoustics ask?</text>
+			<answer correct="true">What is happening physically? (Physical sound.)</answer>
+			<answer>How is sound perceived? (Perceived sound.)</answer>
+			<answer>What is the shape of a wave?</answer>
+			<answer>What is the magnitude of a wave?</answer>
+		</question>
+		<question>
+			<text>What does psychoacoustics ask?</text>
+			<answer>What is happening physically? (Physical sound.)</answer>
+			<answer correct="true">How is sound perceived? (Perceived sound.)</answer>
+			<answer>What is the shape of a wave?</answer>
+			<answer>What is the magnitude of a wave?</answer>
+		</question>
+		<question>
+			<text>Which of these are meanings of noise?</text>
+			<answer correct="true">Unwanted sound in everyday listening</answer>
+			<answer correct="true">An unwanted disturbance in a signal</answer>
+			<answer correct="true">A deliberately generated stochastic signal</answer>
+			<answer>A more regular or periodic structure</answer>
+		</question>
+		<question>
+			<text>What is musical sound?</text>
+			<answer>An unwanted disturbance in a signal</answer>
+			<answer correct="true">Has a more regular or periodic structure and is often perceived as having a definite pitch</answer>
+			<answer>A deliberately generated stochastic signal</answer>
+			<answer>Continuous in time and amplitude</answer>
+		</question>
+		<question>
+			<text>Which of these are note names in the chromatic scale?</text>
+			<answer correct="true">A</answer>
+			<answer correct="true">A#</answer>
+			<answer correct="true">B</answer>
+			<answer correct="true">C</answer>
+		</question>
+		<question>
+			<text>How many semitones are in one octave?</text>
+			<answer>6</answer>
+			<answer correct="true">12</answer>
+			<answer>100</answer>
+			<answer>1200</answer>
+		</question>
+		<question>
+			<text>How many cents are in one semitone?</text>
+			<answer>12</answer>
+			<answer correct="true">100</answer>
+			<answer>1200</answer>
+			<answer>2</answer>
+		</question>
+		<question>
+			<text>How many cents are in one octave?</text>
+			<answer>12</answer>
+			<answer>100</answer>
+			<answer correct="true">1200</answer>
+			<answer>2</answer>
+		</question>
+	</topic>
+	<topic name="Intro.Code">
+		<question>
+			<text>In the time array example, what is the sample rate?</text>
+			<answer>40 Hz</answer>
+			<answer correct="true">2000 Hz</answer>
+			<answer>80 Hz</answer>
+			<answer>0.04 Hz</answer>
+		</question>
+		<question>
+			<text>In the time array example, what is the duration?</text>
+			<answer>2000 s</answer>
+			<answer>80 s</answer>
+			<answer correct="true">0.04 s</answer>
+			<answer>0.0005 s</answer>
+		</question>
+		<question>
+			<text>How many samples are produced when sample_rate = 2000 and duration = 0.04?</text>
+			<answer>40</answer>
+			<answer correct="true">80</answer>
+			<answer>2000</answer>
+			<answer>0.04</answer>
+		</question>
+		<question>
+			<text>What does np.arange(80) produce?</text>
+			<answer correct="true">Sample indices from 0 to 79</answer>
+			<answer>Time values from 0 to 80</answer>
+			<answer>Sample indices from 1 to 80</answer>
+			<answer>Time values from 0 to 0.04</answer>
+		</question>
+		<question>
+			<text>Why is the array of indices divided by sample_rate?</text>
+			<answer correct="true">To convert sample indices into time values in seconds</answer>
+			<answer>To convert time values into sample indices in seconds</answer>
+			<answer>To increase the amplitude of the signal</answer>
+			<answer>To reduce the number of samples in the array</answer>
+		</question>
+		<question>
+			<text>What is the time step (Δt) when sample_rate = 2000?</text>
+			<answer>0.04 s</answer>
+			<answer>0.002 s</answer>
+			<answer correct="true">0.0005 s</answer>
+			<answer>0.0002 s</answer>
+		</question>
+		<question>
+			<text>What is the array shape of the time array in the example?</text>
+			<answer>(40,)</answer>
+			<answer correct="true">(80,)</answer>
+			<answer>(2000,)</answer>
+			<answer>(0.04,)</answer>
+		</question>
+		<question>
+			<text>What is the end time of the time array in the example?</text>
+			<answer>0.04 s</answer>
+			<answer correct="true">0.0395 s</answer>
+			<answer>0.0005 s</answer>
+			<answer>80 s</answer>
+		</question>
+		<question>
+			<text>What does generate_wave() create?</text>
+			<answer correct="true">A periodic waveform from a sequence of time values</answer>
+			<answer>A random noise signal from a sequence of time values</answer>
+			<answer>A time array from a sequence of frequency values</answer>
+			<answer>A WAV file from a sequence of amplitude values</answer>
+		</question>
+		<question>
+			<text>What does the time parameter in generate_wave() represent?</text>
+			<answer correct="true">NumPy array of sample times in seconds</answer>
+			<answer>NumPy array of sample frequencies in hertz</answer>
+			<answer>NumPy array of sample amplitudes in volts</answer>
+			<answer>NumPy array of waveform shapes in degrees</answer>
+		</question>
+		<question>
+			<text>What does the frequency parameter in generate_wave() represent?</text>
+			<answer>NumPy array of sample times in seconds</answer>
+			<answer correct="true">Number of waveform cycles per second, measured in hertz</answer>
+			<answer>Peak magnitude of the waveform, measured in volts</answer>
+			<answer>Type of waveform shape, measured in degrees</answer>
+		</question>
+		<question>
+			<text>What does the amplitude parameter in generate_wave() represent?</text>
+			<answer>NumPy array of sample times in seconds</answer>
+			<answer>Number of waveform cycles per second</answer>
+			<answer correct="true">Peak magnitude</answer>
+			<answer>Waveform type</answer>
+		</question>
+		<question>
+			<text>What is the default value of amplitude in generate_wave()?</text>
+			<answer>0.0</answer>
+			<answer>0.5</answer>
+			<answer correct="true">1.0</answer>
+			<answer>2.0</answer>
+		</question>
+		<question>
+			<text>What is the default value of shape in generate_wave()?</text>
+			<answer correct="true">"sine"</answer>
+			<answer>"square"</answer>
+			<answer>"triangle"</answer>
+			<answer>"sawtooth"</answer>
+		</question>
+		<question>
+			<text>Which waveform shapes are supported by generate_wave()?</text>
+			<answer correct="true">"sine"</answer>
+			<answer correct="true">"square"</answer>
+			<answer correct="true">"triangle"</answer>
+			<answer correct="true">"sawtooth"</answer>
+		</question>
+		<question>
+			<text>What is the phase calculation formula in generate_wave()?</text>
+			<answer correct="true">phase = 2 * np.pi * frequency * time</answer>
+			<answer>phase = np.pi * frequency * time</answer>
+			<answer>phase = 2 * frequency * time</answer>
+			<answer>phase = np.pi * 2 * time</answer>
+		</question>
+		<question>
+			<text>What does np.sin(phase) produce?</text>
+			<answer correct="true">Sine wave</answer>
+			<answer>Square wave</answer>
+			<answer>Triangle wave</answer>
+			<answer>Sawtooth wave</answer>
+		</question>
+		<question>
+			<text>What does signal.square(phase) produce?</text>
+			<answer>Sine wave</answer>
+			<answer correct="true">Square wave</answer>
+			<answer>Triangle wave</answer>
+			<answer>Sawtooth wave</answer>
+		</question>
+		<question>
+			<text>What does signal.sawtooth(phase, width=0.5) produce?</text>
+			<answer>Sine wave</answer>
+			<answer>Square wave</answer>
+			<answer correct="true">Symmetric triangle wave</answer>
+			<answer>Rising sawtooth wave</answer>
+		</question>
+		<question>
+			<text>What does signal.sawtooth(phase) produce?</text>
+			<answer>Sine wave</answer>
+			<answer>Square wave</answer>
+			<answer>Symmetric triangle wave</answer>
+			<answer correct="true">Rising sawtooth wave</answer>
+		</question>
+		<question>
+			<text>What happens if an unsupported waveform shape is passed to generate_wave()?</text>
+			<answer correct="true">It raises a ValueError</answer>
+			<answer>It returns silence</answer>
+			<answer>It defaults to sine</answer>
+			<answer>It returns a square wave</answer>
+		</question>
+		<question>
+			<text>What does generate_wave() return?</text>
+			<answer correct="true">The selected waveform multiplied by the specified amplitude as a NumPy array</answer>
+			<answer>The selected waveform divided by the specified amplitude as a NumPy array</answer>
+			<answer>A time array multiplied by the specified frequency as a NumPy array</answer>
+			<answer>A WAV file multiplied by the specified duration as a NumPy array</answer>
+		</question>
+		<question>
+			<text>Which libraries are required for generate_wave()?</text>
+			<answer correct="true">NumPy</answer>
+			<answer correct="true">SciPy's signal module</answer>
+			<answer>Matplotlib</answer>
+			<answer>Pydub</answer>
+		</question>
+		<question>
+			<text>What does signal * 0.5 do to the amplitude?</text>
+			<answer correct="true">Halves the amplitude</answer>
+			<answer>Doubles the amplitude</answer>
+			<answer>Leaves it unchanged</answer>
+			<answer>Sets it to silence</answer>
+		</question>
+		<question>
+			<text>What does signal * 2.0 do to the amplitude?</text>
+			<answer>Halves the amplitude</answer>
+			<answer correct="true">Doubles the amplitude</answer>
+			<answer>Leaves it unchanged</answer>
+			<answer>Sets it to silence</answer>
+		</question>
+		<question>
+			<text>What is the formula for change in decibels?</text>
+			<answer correct="true">20 × log10(new amplitude / original amplitude)</answer>
+			<answer>10 × log10(new amplitude / original amplitude)</answer>
+			<answer>20 × log10(original amplitude / new amplitude)</answer>
+			<answer>10 × log10(original amplitude / new amplitude)</answer>
+		</question>
+		<question>
+			<text>Doubling the amplitude increases the level by approximately how many dB?</text>
+			<answer>3 dB</answer>
+			<answer correct="true">6 dB</answer>
+			<answer>10 dB</answer>
+			<answer>20 dB</answer>
+		</question>
+		<question>
+			<text>Halving the amplitude decreases the level by approximately how many dB?</text>
+			<answer>3 dB</answer>
+			<answer correct="true">6 dB</answer>
+			<answer>10 dB</answer>
+			<answer>20 dB</answer>
+		</question>
+		<question>
+			<text>Keeping the amplitude unchanged produces a change of how many dB?</text>
+			<answer correct="true">0 dB</answer>
+			<answer>6 dB</answer>
+			<answer>-6 dB</answer>
+			<answer>1 dB</answer>
+		</question>
+		<question>
+			<text>What Python version is suggested for setup?</text>
+			<answer>Python 2.x</answer>
+			<answer correct="true">Python 3.x</answer>
+			<answer>Python 4.x</answer>
+			<answer>Python 1.x</answer>
+		</question>
+		<question>
+			<text>Which IDEs are suggested for setup?</text>
+			<answer correct="true">VS Code</answer>
+			<answer correct="true">Spyder</answer>
+			<answer correct="true">PyCharm</answer>
+			<answer correct="true">Anaconda</answer>
+		</question>
+		<question>
+			<text>Which libraries are required to be installed for Week 1 activities?</text>
+			<answer correct="true">NumPy</answer>
+			<answer correct="true">Matplotlib</answer>
+			<answer correct="true">SciPy</answer>
+			<answer>Pydub</answer>
+		</question>
+		<question>
+			<text>What is the pip install command for the required libraries?</text>
+			<answer correct="true">pip install numpy matplotlib scipy</answer>
+			<answer>pip install numpy scipy pydub</answer>
+			<answer>pip install matplotlib scipy pygame</answer>
+			<answer>pip install numpy matplotlib pyaudio</answer>
+		</question>
+		<question>
+			<text>Which Python files are shared on Moodle?</text>
+			<answer correct="true">WaveProperties.py</answer>
+			<answer correct="true">Noise.py</answer>
+			<answer correct="true">Noise2.py</answer>
+			<answer>AudioUtils.py</answer>
+		</question>
+		<question>
+			<text>What parameters should you change when exploring the examples?</text>
+			<answer correct="true">Frequency</answer>
+			<answer correct="true">Amplitude</answer>
+			<answer correct="true">Duration</answer>
+			<answer correct="true">Waveform shape</answer>
+		</question>
+		<question>
+			<text>What is the goal by the next class?</text>
+			<answer correct="true">Be able to run the supplied Python files and make small changes with confidence</answer>
+			<answer>Write a complete audio synthesis library from scratch with no guidance</answer>
+			<answer>Memorize all the definitions exactly as written without understanding</answer>
+			<answer>Build a digital audio workstation from scratch with no guidance</answer>
+		</question>
+	</topic>
+</quiz>
